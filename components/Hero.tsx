@@ -54,7 +54,7 @@ export default function Hero() {
       </div>
       <figure className="hero-portrait hero-portrait--solo">
         <div className="portrait-index">
-          <span>Developer &amp; Scholar</span>
+          <span>Researcher &amp; developer</span>
           <span>Muhammad Kamran Ashraf</span>
         </div>
         <a
@@ -66,7 +66,7 @@ export default function Hero() {
         >
           <Image
             src="/images/kamran-portrait.jpg"
-            alt="Muhammad Kamran Ashraf — Developer & Computational Physical Chemist"
+            alt="Portrait of Muhammad Kamran Ashraf"
             width={1024}
             height={1024}
             priority
@@ -76,18 +76,18 @@ export default function Hero() {
         </a>
         <figcaption>
           <span>
-            <strong>Developer: Kamran Ashraf</strong>
+            <strong>Muhammad Kamran Ashraf</strong>
             <br />
-            AI Systems Architect &bull; Physical Chemist
+            MPhil Chemistry &bull; Quaid-i-Azam University
           </span>
           <a
             className="photo-original-link"
             href="/images/certificate-presentation.jpg"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="View academic award and certificate presentation photograph"
+            aria-label="View certificate presentation photograph (opens in a new tab)"
           >
-            Award Presentation <span aria-hidden="true">↗</span>
+            Certificate presentation <span aria-hidden="true">↗</span>
           </a>
         </figcaption>
       </figure>

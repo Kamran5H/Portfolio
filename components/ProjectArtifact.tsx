@@ -2,15 +2,31 @@
 
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { ARTIFACTS, type ProjectArtifact as Artifact } from "@/lib/site";
+import { MOTIFS } from "./ProjectMotif";
 
 /** Lightweight, original vector studies. No remote app is embedded or simulated. */
 export function ArtifactGraphic({
   kind,
   step = 0,
+  motif,
 }: {
   kind: string;
   step?: number;
+  motif?: string;
 }) {
+  const drawing = motif ? MOTIFS[motif] : undefined;
+  if (drawing)
+    return (
+      <svg
+        viewBox="0 0 360 150"
+        fill="none"
+        aria-hidden="true"
+        className={`artifact-graphic graphic-motif graphic-${motif}`}
+      >
+        <path d="M18 130H342M18 20H342" className="graphic-rule" />
+        {drawing(step)}
+      </svg>
+    );
   const document = ["papers", "document", "mail", "code", "type"].includes(
     kind,
   );
@@ -177,7 +193,7 @@ export function ArtifactThumbnail({
       aria-label={`Explore ${name} preview`}
       aria-haspopup="dialog"
     >
-      <ArtifactGraphic kind={artifact.kind} />
+      <ArtifactGraphic kind={artifact.kind} motif={projectId} />
       <span className="artifact-thumbnail-caption">
         <span>{artifact.label}</span>
         <span aria-hidden="true">↗</span>
@@ -206,7 +222,7 @@ export default function ProjectArtifact({ projectId }: { projectId: string }) {
         </span>
         <span>Interactive workflow study</span>
       </div>
-      <ArtifactGraphic kind={mode} step={step} />
+      <ArtifactGraphic kind={mode} step={step} motif={projectId} />
       <div
         className="artifact-stage-buttons"
         role="group"

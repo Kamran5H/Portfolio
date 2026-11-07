@@ -55,3 +55,14 @@ Research progress, opportunity preferences, and external project availability re
 The GitHub profile is outside this repository and still needs the owner to align its current research description with the confirmed MPhil topic. This overhaul did not modify other repositories or send any messages.
 
 The form prepares email and has no backend. Supporting documents stay off the public export. CSP allows inline code for static Next.js hydration; a stricter hash-based policy would require regenerating hashes for every deployment.
+
+## November 2026 refresh
+
+- Every project preview now has its own line drawing (`components/ProjectMotif.tsx`) instead of five shared templates. Drawings use the existing theme tokens and follow the active workflow stage; no continuous animation.
+- Featured projects show the problem and highlights beside the preview; the expandable case study keeps implementation and impact.
+- The MPhil card spans the full width with a conceptual water-splitting sketch (OER/HER, schematic polarisation curve). It is labelled as conceptual and draws no measured data.
+- The certificate-presentation photograph appears as a captioned milestone in the background section.
+- Hero caption no longer uses "AI Systems Architect"; the photo link reads "Certificate presentation" rather than "Award".
+- The studio's collection link counts projects from content instead of a hard-coded 22.
+- `SourceGenius-Extension` returned 404; the card now links to the public `SourceGenius-Share` bundle.
+- Validation: lint, TypeScript, 21 tests, production build with content/export checks; 375px mobile shows no horizontal overflow; dark theme and stage controls checked in a browser with no console errors.

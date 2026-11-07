@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import research from "@/content/research.json";
 import { SITE, VAULT_ITEMS, type VaultItem } from "@/lib/site";
 import VaultModal from "./VaultModal";
 import CVButton from "./CVButton";
+import ResearchSketch from "./ResearchSketch";
 
 const Framework3D = dynamic(() => import("./Framework3D"), {
   ssr: false,
@@ -64,6 +66,7 @@ export default function Research() {
             </div>
             <h3 className="display">{item.title}</h3>
             <p>{item.summary}</p>
+            {i === 0 && <ResearchSketch />}
             <ul className="tag-list" aria-label="Research methods">
               {item.methods.map((method) => (
                 <li key={method}>{method}</li>
@@ -108,6 +111,28 @@ export default function Research() {
             experience teaching chemistry and science.
           </p>
           <CVButton />
+          <figure className="milestone-figure">
+            <a
+              href="/images/certificate-presentation.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the full certificate presentation photograph (new tab)"
+            >
+              <Image
+                src="/images/certificate-presentation.jpg"
+                alt="Muhammad Kamran Ashraf receiving a certificate of participation from a faculty member, with a second faculty member standing beside them"
+                width={2560}
+                height={2197}
+                sizes="(max-width: 760px) 90vw, 36vw"
+                className="milestone-image"
+              />
+            </a>
+            <figcaption>
+              <span className="eyebrow">Milestone</span>
+              Certificate of participation, LaTeX training workshop on writing
+              research papers and theses. Quaid-i-Azam University.
+            </figcaption>
+          </figure>
         </div>
         <ol className="timeline">
           {SITE.path.map((item) => (

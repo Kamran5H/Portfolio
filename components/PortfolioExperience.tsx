@@ -10,7 +10,14 @@ import {
 import dynamic from "next/dynamic";
 import ThemeToggle from "./ThemeToggle";
 import { resolvePortfolioView } from "@/lib/portfolio-view.mjs";
-import { SITE, CV, FLAGSHIPS, EMAIL, CONTACT_CHANNELS } from "@/lib/site";
+import {
+  SITE,
+  CV,
+  FLAGSHIPS,
+  REPOS,
+  EMAIL,
+  CONTACT_CHANNELS,
+} from "@/lib/site";
 
 const StudioScene = dynamic(() => import("./StudioScene"), { ssr: false });
 const rooms = [
@@ -342,7 +349,7 @@ export default function PortfolioExperience({
                         className="text-link"
                         onClick={() => changeView("reading", "lab")}
                       >
-                        Browse all 22 projects ↗
+                        Browse {REPOS.length} more projects ↗
                       </button>
                     )}
                     {i === 4 && (

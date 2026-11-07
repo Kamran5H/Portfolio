@@ -37,12 +37,12 @@
   },
   {
     "id": "source-genius-ext",
-    "name": "Source Genius Extension",
-    "line": "MV3 side panel front-end for Source Genius.",
+    "name": "Source Genius Share",
+    "line": "Deployment bundle for the Source Genius MV3 extension and scraper.",
     "category": "Browser",
     "lang": "JavaScript",
     "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/SourceGenius-Extension"
+    "repo": "https://github.com/Kamran5H/SourceGenius-Share"
   },
   {
     "id": "auto-clear",

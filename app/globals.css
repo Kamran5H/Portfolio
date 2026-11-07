@@ -508,7 +508,9 @@ footer[id],
   background: var(--tint);
   border: 1px solid var(--line);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 .hero-portrait--solo .portrait-frame::before,
 .hero-portrait--solo .portrait-frame::after {
@@ -600,8 +602,60 @@ footer[id],
 }
 .research-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+/* The MPhil card runs full width: text on the left, the conceptual sketch on the right */
+.research-grid > .research-lead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-areas:
+    "top top"
+    "title sketch"
+    "text sketch"
+    "tags sketch"
+    "link sketch";
+  grid-template-rows: auto auto auto auto 1fr;
+  column-gap: 48px;
+}
+.research-lead > .card-topline {
+  grid-area: top;
+}
+.research-lead > h3 {
+  grid-area: title;
+}
+.research-lead > p {
+  grid-area: text;
+}
+.research-lead > .tag-list {
+  grid-area: tags;
+}
+.research-lead > .text-link {
+  grid-area: link;
+  align-self: end;
+  margin-top: 22px;
+}
+.research-lead > .research-sketch {
+  grid-area: sketch;
+  align-self: center;
+  margin: 18px 0 0;
+}
+@media (max-width: 1100px) {
+  .research-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .research-grid > .research-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 860px) {
+  .research-grid > .research-lead {
+    display: flex;
+  }
+  .research-lead > .text-link {
+    margin-top: 22px;
+  }
 }
 .research-card {
   padding: 29px;
@@ -918,6 +972,77 @@ summary:hover {
 .project-summary {
   padding: 35px;
   min-width: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.project-summary > * {
+  position: relative;
+  z-index: 1;
+}
+.project-brief {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  max-width: 480px;
+}
+.project-brief .eyebrow {
+  margin-bottom: 12px;
+}
+.project-problem {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 21px;
+  line-height: 1.42;
+  color: var(--paper);
+  margin: 0 0 20px;
+}
+.project-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.project-highlights li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.project-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 11px;
+  height: 1.5px;
+  background: var(--gold);
+}
+.project-summary > .project-index {
+  position: absolute;
+  z-index: 0;
+  right: 22px;
+  bottom: -34px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 190px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--control-border);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 760px) {
+  .project-summary > .project-index {
+    font-size: 120px;
+    bottom: -22px;
+  }
+  .project-problem {
+    font-size: 19px;
+  }
 }
 .project-summary h3 {
   font-size: 45px;
@@ -1372,6 +1497,180 @@ summary:hover {
   fill: var(--accent);
   stroke: var(--accent);
   stroke-width: 1.4;
+}
+/* Research sketch (conceptual water-splitting cell) */
+.research-sketch {
+  margin: 22px 0 6px;
+  padding: 14px 16px 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.research-sketch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.research-sketch figcaption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+.sketch-cell {
+  fill: var(--tint);
+  stroke: var(--graphic-line);
+  stroke-width: 1;
+}
+.sketch-meniscus {
+  stroke: var(--accent-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.sketch-electrode {
+  fill: var(--sheet-back);
+  stroke: var(--graphic-line);
+  stroke-width: 1.1;
+}
+.sketch-linker {
+  stroke: var(--graphic-stroke);
+  stroke-width: 1;
+  opacity: 0.55;
+  fill: none;
+}
+.sketch-ni {
+  fill: var(--atom-ni);
+}
+.sketch-co {
+  fill: var(--atom-co);
+}
+.sketch-ce {
+  fill: var(--atom-ce);
+  stroke: var(--surface);
+  stroke-width: 1.4;
+}
+.sketch-bubble {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  animation: sketch-rise 3.2s ease-in infinite both;
+}
+.sketch-bubble-h {
+  stroke: var(--gold);
+  animation-duration: 2.6s;
+}
+@keyframes sketch-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-44px);
+    opacity: 0;
+  }
+}
+.sketch-axis {
+  stroke: var(--graphic-line);
+  stroke-width: 1.1;
+  fill: none;
+}
+.sketch-curve {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+.sketch-curve-ce {
+  stroke: var(--gold);
+  stroke-dasharray: 5 4;
+}
+.sketch-label {
+  fill: var(--faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch-bubble {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* Milestone figure (certificate presentation) */
+.milestone-figure {
+  margin: 34px 0 0;
+  max-width: 460px;
+}
+.milestone-figure a {
+  display: block;
+  border: 1px solid var(--line);
+  padding: 8px;
+  background: var(--surface);
+  transition: transform 0.3s ease;
+}
+.milestone-figure a:hover {
+  transform: translateY(-2px);
+}
+.milestone-figure a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.milestone-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.milestone-figure figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.milestone-figure figcaption .eyebrow {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.graphic-faint {
+  opacity: 0.45;
+}
+.graphic-fill-accent {
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+.graphic-fill-gold {
+  fill: var(--gold);
+}
+.graphic-gold {
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.graphic-stroke-inverse {
+  stroke: var(--surface);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.graphic-label {
+  fill: var(--faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+}
+.graphic-motif * {
+  transition:
+    fill 0.35s ease,
+    stroke 0.35s ease,
+    opacity 0.35s ease;
 }
 .graphic-urdu {
   fill: var(--accent);

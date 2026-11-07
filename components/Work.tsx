@@ -44,6 +44,19 @@ export default function Work() {
                     <li key={tool}>{tool}</li>
                   ))}
                 </ul>
+                {project.deepDive && (
+                  <div className="project-brief">
+                    <p className="eyebrow">Why it exists</p>
+                    <p className="project-problem">
+                      {project.deepDive.problem}
+                    </p>
+                    <ul className="project-highlights">
+                      {project.deepDive.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <div className="project-actions">
                   {project.repo && (
                     <a
@@ -67,6 +80,9 @@ export default function Work() {
                     </a>
                   )}
                 </div>
+                <span className="project-index" aria-hidden="true">
+                  0{index + 1}
+                </span>
               </div>
               <div className="project-notes">
                 <ProjectArtifact projectId={project.id} />
@@ -76,18 +92,11 @@ export default function Work() {
                       Read the case study <span aria-hidden="true">+</span>
                     </summary>
                     <dl>
-                      <dt>The problem</dt>
-                      <dd>{project.deepDive.problem}</dd>
                       <dt>Implementation &amp; tradeoffs</dt>
                       <dd>{project.deepDive.architecture}</dd>
                       <dt>What it enables</dt>
                       <dd>{project.deepDive.impact}</dd>
                     </dl>
-                    <ul>
-                      {project.deepDive.highlights.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
                   </details>
                 )}
               </div>
