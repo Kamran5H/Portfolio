@@ -59,13 +59,13 @@ export default function Hero() {
         </div>
         <a
           className="portrait-frame"
-          href="/images/kamran-portrait.jpg"
+          href="/images/kamran-portrait-4k.png"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="View full portrait of Muhammad Kamran Ashraf (opens in a new tab)"
         >
           <Image
-            src="/images/kamran-portrait.jpg"
+            src="/images/kamran-portrait-4k.png"
             alt="Portrait of Muhammad Kamran Ashraf"
             width={1024}
             height={1024}

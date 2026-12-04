@@ -26,7 +26,7 @@ try {
     "favicon.ico",
     "staticwebapp.config.json",
     "images/certificate-presentation.jpg",
-    "images/kamran-portrait.jpg",
+    "images/kamran-portrait-4k.png",
   ])
     assert(
       fs.existsSync(path.join(root, required)),
@@ -109,7 +109,7 @@ try {
     .sort();
   assert.deepEqual(
     exportedImages,
-    ["certificate-presentation.jpg", "kamran-portrait-4k.png", "kamran-portrait.jpg"],
+    ["certificate-presentation.jpg", "kamran-portrait-4k.png"],
     "Unexpected orphan images in export: " + exportedImages.join(", "),
   );
   console.log(
