@@ -37,7 +37,7 @@ function fixture(run) {
       "og-image.png",
       "favicon.ico",
       "images/certificate-presentation.jpg",
-      "images/kamran-portrait.jpg",
+      "images/kamran-portrait-4k.png",
     ])
       write(file);
     for (const artifact of artifacts)
