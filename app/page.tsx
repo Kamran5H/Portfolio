@@ -6,6 +6,7 @@ import Stack from "@/components/Stack";
 import Research from "@/components/Research";
 import Contact from "@/components/Contact";
 import PortfolioExperience from "@/components/PortfolioExperience";
+import Blog from "@/components/Blog";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <Work />
         <Stack />
         <Lab />
+        <Blog />
       </main>
       <Contact />
     </PortfolioExperience>

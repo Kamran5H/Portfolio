@@ -8,6 +8,7 @@ const LINKS = [
   ["Research", "#research"],
   ["Software", "#work"],
   ["Background", "#background"],
+  ["Blog", "/blog"],
   ["Contact", "#contact"],
 ];
 
@@ -114,7 +115,7 @@ export default function Nav() {
             <a key={href} href={href} onClick={() => setOpen(false)}>
               <span className="eyebrow">0{i + 1}</span>
               {label}
-              <span aria-hidden="true">↗</span>
+              {href.startsWith("/") ? "" : <span aria-hidden="true">↗</span>}
             </a>
           ))}
           <a

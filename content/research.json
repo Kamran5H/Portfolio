@@ -3,44 +3,46 @@
     "id": "electrocatalysis",
     "category": "MPhil research",
     "title": "Ce-doped NiCo metal–organic frameworks for electrocatalysis",
-    "status": "Ongoing",
-    "summary": "Investigating how cerium incorporation in NiCo metal–organic frameworks relates to electrocatalytic behaviour, with oxygen and hydrogen evolution as the water-splitting reactions of interest. Supervised by Prof. Dr. Safeer Ahmed at QAU.",
+    "status": "Manuscript in preparation",
+    "summary": "Investigating how cerium incorporation in NiCo metal–organic frameworks modulates electrocatalytic behaviour for oxygen and hydrogen evolution reactions. Supervised by Prof. Dr. Safeer Ahmed at QAU. Manuscript in preparation combining experimental synthesis, electrochemical characterization, and DFT insights.",
     "methods": [
-      "Electrocatalysis",
-      "Metal–organic frameworks",
-      "Structure–property relationships"
+      "Electrocatalysis (OER/HER)",
+      "Metal–organic frameworks synthesis",
+      "Structure–property relationships",
+      "Quantum ESPRESSO DFT"
     ],
-    "vaultTargetId": "research-dossier"
+    "vaultTargetId": "research-dossier",
+    "manuscript": "Cerium Perspective Partial Recovery / Final manuscript.pdf"
   },
   {
     "id": "dft-modelling",
     "category": "Computational chemistry",
-    "title": "Electronic structure & adsorption energetics",
-    "status": "Ongoing",
-    "summary": "Using density functional theory workflows in Quantum ESPRESSO to explore catalyst electronic structure and adsorbate interactions. The aim is to connect atomistic modelling with experimental questions about catalytic activity.",
-    "methods": ["Quantum ESPRESSO", "DFT modelling", "Electronic structure"],
+    "title": "Electronic structure & adsorption energetics of Ce-NiCo-MOFs",
+    "status": "Manuscript in preparation",
+    "summary": "Density functional theory workflows in Quantum ESPRESSO exploring how Ce doping alters electronic structure, adsorption energetics, and charge transfer in NiCo-MOF electrocatalysts. Connecting atomistic modelling with experimental OER/HER overpotentials.",
+    "methods": ["Quantum ESPRESSO", "DFT modelling", "Electronic structure", "Adsorption energy calculations"],
     "vaultTargetId": "research-dossier"
   },
   {
     "id": "energy-storage",
     "category": "Research interest",
     "title": "Rechargeable zinc–air energy systems",
-    "status": "Literature & analysis",
-    "summary": "Examining the literature on air-electrode activity and degradation in rechargeable zinc–air batteries, including the distinction between oxygen reduction/evolution at the air electrode and zinc-electrode failure mechanisms.",
+    "status": "Literature synthesis",
+    "summary": "Examining air-electrode activity and degradation mechanisms in rechargeable zinc–air batteries, focusing on oxygen reduction/evolution bifunctionality and zinc-electrode failure modes.",
     "methods": ["ORR / OER", "Literature synthesis", "Electrode stability"],
     "vaultTargetId": "research-dossier"
   },
   {
     "id": "nanomaterials",
-    "category": "Undergraduate projects",
+    "category": "Undergraduate research (BS Chemistry)",
     "title": "Green-synthesized oxides for environmental & sensing applications",
-    "status": "Previous work",
-    "summary": "Undergraduate projects at the University of the Punjab included green synthesis of calcium oxide nanoparticles for dye degradation and urea sensing, and copper-supported titanium oxide catalysts for methyl orange degradation.",
+    "status": "Completed (2024)",
+    "summary": "Green synthesis of calcium oxide nanoparticles for methylene blue dye degradation and electrochemical urea sensing (PalmSens DPV/EIS). Copper-supported titanium oxide catalysts for methyl orange degradation. Supervised by Prof. Dr. Adeel Afzal and Dr. Imran Din at University of the Punjab.",
     "methods": [
       "Green synthesis",
       "Metal oxides",
-      "Dye degradation",
-      "Electrochemical sensing"
+      "Dye degradation (photocatalysis)",
+      "Electrochemical sensing (DPV, EIS)"
     ],
     "vaultTargetId": "capstone"
   }

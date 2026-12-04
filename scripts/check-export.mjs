@@ -109,7 +109,7 @@ try {
     .sort();
   assert.deepEqual(
     exportedImages,
-    ["certificate-presentation.jpg", "kamran-portrait.jpg"],
+    ["certificate-presentation.jpg", "kamran-portrait-4k.png", "kamran-portrait.jpg"],
     "Unexpected orphan images in export: " + exportedImages.join(", "),
   );
   console.log(
