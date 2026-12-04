@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
 import { remark } from "remark";
 import html from "remark-html";
@@ -44,9 +45,9 @@ export default async function BlogPostPage({ params }: Props) {
     <article className="blog-post">
       <header className="blog-post-header">
         <nav className="blog-breadcrumb">
-          <a href="/">Home</a>
+          <Link href="/">Home</Link>
           <span>/</span>
-          <a href="/blog">Blog</a>
+          <Link href="/blog">Blog</Link>
           <span>/</span>
           <span>{post.category}</span>
         </nav>
@@ -72,9 +73,9 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <footer className="blog-post-footer">
-        <a href="/blog" className="back-to-blog">
+        <Link href="/blog" className="back-to-blog">
           ← Back to Blog
-        </a>
+        </Link>
       </footer>
     </article>
   );
