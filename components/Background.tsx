@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 export default function Background() {
   return (
     <section id="background" className="section-shell section-space">
-      <div className="section-heading">
+      <div className="background-block">
         <div>
           <p className="eyebrow">04 / Academic &amp; teaching background</p>
           <h2 className="display">
@@ -14,36 +14,43 @@ export default function Background() {
             <br />
             <em>A practice of sharing it.</em>
           </h2>
+          <p>
+            Research builds on undergraduate materials projects and classroom
+            experience teaching chemistry and science.
+          </p>
+          <figure className="milestone-figure">
+            <a
+              href="/images/certificate-presentation.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the full certificate presentation photograph (new tab)"
+            >
+              <picture>
+                <source
+                  srcSet="/images/optimized/certificate-presentation.avif"
+                  type="image/avif"
+                />
+                <source
+                  srcSet="/images/optimized/certificate-presentation.webp"
+                  type="image/webp"
+                />
+                <Image
+                  src="/images/certificate-presentation.jpg"
+                  alt="Muhammad Kamran Ashraf receiving a certificate of participation from a faculty member, with a second faculty member standing beside them"
+                  width={2560}
+                  height={2197}
+                  sizes="(max-width: 760px) 90vw, 36vw"
+                  className="milestone-image"
+                />
+              </picture>
+            </a>
+            <figcaption>
+              <span className="eyebrow">Milestone</span>
+              Certificate of participation, LaTeX training workshop on writing
+              research papers and theses. Quaid-i-Azam University.
+            </figcaption>
+          </figure>
         </div>
-        <p>
-          Research builds on undergraduate materials projects and classroom
-          experience teaching chemistry and science.
-        </p>
-      </div>
-
-      <div className="background-content">
-        <figure className="milestone-figure">
-          <a
-            href="/images/certificate-presentation.jpg"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open the full certificate presentation photograph (new tab)"
-          >
-            <Image
-              src="/images/certificate-presentation.jpg"
-              alt="Muhammad Kamran Ashraf receiving a certificate of participation from a faculty member, with a second faculty member standing beside them"
-              width={2560}
-              height={2197}
-              sizes="(max-width: 760px) 90vw, 36vw"
-              className="milestone-image"
-            />
-          </a>
-          <figcaption>
-            <span className="eyebrow">Milestone</span>
-            Certificate of participation, LaTeX training workshop on writing
-            research papers and theses. Quaid-i-Azam University.
-          </figcaption>
-        </figure>
         <ol className="timeline">
           {SITE.path.map((item) => (
             <li key={item.title}>

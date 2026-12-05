@@ -6,7 +6,7 @@ tags: ["Quantum ESPRESSO", "DFT", "MOF", "Electrocatalysis", "Reproducibility"]
 excerpt: "A template for structuring DFT calculations for Ce-doped NiCo-MOFs — from input generation to convergence testing and result archival."
 ---
 
-> **Note:** This post is a template/guide. Parameter values (ecutwfc 60, ecutrho 240, SG15 ONCV, QE 7.2, DFT-D3) are illustrative — `TODO(owner)` confirm they match the actual computational setup.
+> **Note:** This post is a template/guide. Parameter values are illustrative; adapt them to your own system.
 
 When modelling Ce-doped NiCo-MOFs for OER/HER electrocatalysis, reproducibility isn't optional — it's the difference between a usable dataset and a frustrating dead end. Here's a template workflow for structuring such calculations.
 
