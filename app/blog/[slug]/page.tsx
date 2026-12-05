@@ -56,6 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const readingTime = calculateReadingTime(post.content);
   const postUrl = `${SITE.siteUrl}/blog/${slug}`;
+  const ogImage = `${SITE.siteUrl}/og-image.png`;
 
   return {
     title: `${post.title} | Muhammad Kamran Ashraf`,
@@ -71,11 +72,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [`${SITE.name.first} ${SITE.name.middle} ${SITE.name.last}`],
       tags: post.tags,
       url: postUrl,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
+      images: [ogImage],
     },
     other: {
       "article:published_time": post.date,

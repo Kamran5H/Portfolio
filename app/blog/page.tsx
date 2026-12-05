@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 
 export default function BlogIndex() {
   const posts = getBlogPosts();
-  return <BlogList posts={posts} />;
+  return <BlogList posts={posts} headingLevel={1} />;
 }

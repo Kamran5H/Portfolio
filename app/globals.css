@@ -173,11 +173,6 @@ footer[id],
   background: var(--paper);
   color: var(--ink);
 }
-.enter-studio-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -612,7 +607,7 @@ footer[id],
 }
 .research-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 /* The MPhil card runs full width: text on the left, the conceptual sketch on the right */
@@ -651,15 +646,10 @@ footer[id],
   align-self: center;
   margin: 18px 0 0;
 }
-@media (max-width: 1100px) {
-  .research-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .research-grid > .research-card:last-child {
-    grid-column: 1 / -1;
-  }
-}
 @media (max-width: 860px) {
+  .research-grid {
+    grid-template-columns: 1fr;
+  }
   .research-grid > .research-lead {
     display: flex;
   }
@@ -2883,32 +2873,6 @@ section.studio-room {
   font-size: 11px;
   color: var(--muted);
 }
-.return-to-studio {
-  position: fixed;
-  bottom: 18px;
-  right: 20px;
-  z-index: 35;
-  background: var(--accent);
-  color: var(--ink);
-  box-shadow: 0 5px 24px rgba(0, 0, 0, 0.12);
-  padding: 12px 18px;
-  border-radius: 30px;
-  min-height: 44px;
-  font-size: 12px;
-  font-weight: 500;
-  transition:
-    background 0.18s ease,
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
-}
-.return-to-studio:hover {
-  background: var(--accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-}
-.return-to-studio:active {
-  transform: translateY(0) scale(0.98);
-}
 .studio-fallback {
   position: absolute;
   bottom: 88px;
@@ -3373,8 +3337,7 @@ section.studio-room {
   margin-top: 32px;
 }
 @media print {
-  .studio-portfolio,
-  .return-to-studio {
+  .studio-portfolio {
     display: none !important;
   }
   .reading-portfolio[hidden] {

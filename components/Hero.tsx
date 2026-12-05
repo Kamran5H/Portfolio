@@ -70,15 +70,45 @@ export default function Hero() {
           rel="noopener noreferrer"
           aria-label="View full portrait of Muhammad Kamran Ashraf (opens in a new tab)"
         >
-          <Image
-            src="/images/kamran-portrait-4k.png"
-            alt="Portrait of Muhammad Kamran Ashraf"
-            width={1024}
-            height={1024}
-            priority
-            sizes="(max-width: 760px) 90vw, 40vw"
-            className="portrait-image"
-          />
+          <picture>
+            <source
+              srcSet="/images/optimized/kamran-portrait-480.avif"
+              media="(max-width: 480px)"
+              type="image/avif"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-800.avif"
+              media="(max-width: 800px)"
+              type="image/avif"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-1200.avif"
+              type="image/avif"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-480.webp"
+              media="(max-width: 480px)"
+              type="image/webp"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-800.webp"
+              media="(max-width: 800px)"
+              type="image/webp"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-1200.webp"
+              type="image/webp"
+            />
+            <Image
+              src="/images/kamran-portrait-4k.png"
+              alt="Portrait of Muhammad Kamran Ashraf"
+              width={2000}
+              height={1908}
+              priority
+              sizes="(max-width: 760px) 90vw, 40vw"
+              className="portrait-image"
+            />
+          </picture>
         </a>
         <figcaption>
           <span>

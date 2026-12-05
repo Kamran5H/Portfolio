@@ -38,3 +38,6 @@ private_upload/
 .env*
 !.env.example
 *.tsbuildinfo
+
+# Blog drafts (private, not for publication)
+content/blog/drafts/

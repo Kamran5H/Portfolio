@@ -71,6 +71,7 @@ const rooms = [
 type View = "studio" | "reading";
 let fallbackView: View = "reading";
 function getView(): View {
+  if (typeof window === "undefined") return fallbackView;
   let saved: string | null = fallbackView;
   try {
     saved = localStorage.getItem("portfolio-view") || fallbackView;
@@ -99,7 +100,7 @@ export default function PortfolioExperience({
 }: {
   children: ReactNode;
 }) {
-  const mode = useSyncExternalStore(subscribe, getView, () => "studio" as View);
+  const mode = useSyncExternalStore(subscribe, getView, () => "reading" as View);
   const [active, setActive] = useState(0);
   const [unavailable, setUnavailable] = useState(false);
   const journey = useRef<((position: number) => void) | null>(null);
@@ -188,7 +189,7 @@ export default function PortfolioExperience({
   return (
     <>
       <noscript>
-        <style>{`.studio-portfolio,.return-to-studio{display:none!important}.reading-portfolio[hidden]{display:block!important}`}</style>
+        <style>{`.studio-portfolio{display:none!important}.reading-portfolio[hidden]{display:block!important}`}</style>
       </noscript>
       {mode === "studio" && (
         <div className="studio-portfolio">
@@ -416,14 +417,6 @@ export default function PortfolioExperience({
       <div className="reading-portfolio" hidden={mode !== "reading"}>
         {children}
       </div>
-      {mode === "reading" && (
-        <button
-          className="enter-studio-btn"
-          onClick={() => changeView("studio")}
-        >
-          Explore the 3D studio ↗
-        </button>
-      )}
     </>
   );
 }

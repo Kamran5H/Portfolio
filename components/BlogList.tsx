@@ -3,15 +3,17 @@ import { BlogPost } from "@/lib/blog";
 
 interface BlogListProps {
   posts: BlogPost[];
+  headingLevel?: 1 | 2;
 }
 
-export default function BlogList({ posts }: BlogListProps) {
+export default function BlogList({ posts, headingLevel = 2 }: BlogListProps) {
+  const HeadingTag = headingLevel === 1 ? "h1" : "h2";
   return (
     <section id="blog" className="section-shell section-space">
       <header className="section-heading">
         <div>
           <p className="eyebrow">Blog</p>
-          <h2 className="display">Technical notes &amp; reflections</h2>
+          <HeadingTag className="display">Technical notes &amp; reflections</HeadingTag>
         </div>
         <p>
           Computational chemistry workflows, scientific software, and the occasional personal note.

@@ -9,6 +9,26 @@ const read = (name) =>
 const BLOG_DIR = path.join("content", "blog");
 const validCategories = ["Curricular", "Co-curricular"];
 
+const FORBIDDEN_PATTERNS = [/TODO/, /FIXME/, /YOUR_ID/, /XXXX/, /lorem/i];
+
+function checkForbiddenPatterns(dir, label) {
+  if (!fs.existsSync(dir)) return;
+  const files = fs.readdirSync(dir, { withFileTypes: true, recursive: true });
+  for (const entry of files) {
+    if (!entry.isFile()) continue;
+    const fullPath = entry.parentPath ? path.join(entry.parentPath, entry.name) : path.join(dir, entry.name);
+    if (!fullPath.endsWith(".md") && !fullPath.endsWith(".json")) continue;
+    const content = fs.readFileSync(fullPath, "utf8");
+    for (const pattern of FORBIDDEN_PATTERNS) {
+      if (pattern.test(content)) {
+        throw new Error(
+          `${label}: Forbidden pattern "${pattern.source}" found in ${path.relative(process.cwd(), fullPath)}`
+        );
+      }
+    }
+  }
+}
+
 function validateBlogPosts() {
   if (!fs.existsSync(BLOG_DIR)) return;
 
@@ -63,6 +83,8 @@ const categories = ["Research", "Browser", "Automation", "Desktop", "AI"];
 
 try {
   validateBlogPosts();
+
+  checkForbiddenPatterns("content", "Content");
 
   const site = read("site"),
     projects = read("projects"),
