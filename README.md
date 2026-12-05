@@ -4,7 +4,7 @@ Physical chemistry research and scientific software portfolio.
 
 Production: [kamranashraf.is-a.dev](https://kamranashraf.is-a.dev)
 
-The portfolio introduces Kamran's MPhil work at Quaid-i-Azam University, selected software, academic and teaching background, and a public CV. The current MPhil topic is Ce-doped NiCo-MOF electrocatalysis, confirmed by the owner on 18 October 2026.
+The portfolio presents Kamran's MPhil work at Quaid-i-Azam University (supervised by Prof. Dr. Safeer Ahmed), selected software, academic and teaching background, and a public CV. The current MPhil topic is Ce-doped NiCo-MOF electrocatalysis.
 
 ## Development
 
@@ -36,7 +36,7 @@ The build validates content, runs Next.js compilation and TypeScript checks, gen
 
 Use npm run content:check after editing. The validator rejects missing fields, unsafe URLs, duplicate IDs, missing CV files, and broken request references. Do not add performance metrics without dated measurement evidence. Do not describe research as published, accepted, or under review without owner confirmation and a supporting record.
 
-The page renders its main content and case studies as static HTML. Search and request preparation use client JavaScript. The optional Three.js schematic loads only when expanded and remains still until the visitor starts animation. Rendering pauses offscreen and when the tab is hidden. It is an illustration, not simulation output.
+The page renders its main content and case studies as static HTML. The blog lists posts from content/blog/ with server-side rendering. Search and request preparation use client JavaScript. The optional Three.js schematic loads only when expanded and remains still until the visitor starts animation. Rendering pauses offscreen and when the tab is hidden. It is an illustration, not simulation output. The 3D studio is an opt-in experience behind an explicit button; the reading view is the default.
 
 ## Public CV
 
@@ -49,6 +49,8 @@ The prior editable DOCX and prior PDF were archived locally under ignored scratc
 The document request dialog prepares an email; it does not send messages, authenticate a visitor, verify email, or unlock documents. The visitor sends the message using their chosen email application. Details are held in component memory and are not stored by this site. Documents are reviewed and shared manually.
 
 Never place transcripts, identity documents, private research coordinates, credentials, or environment files in public/. Everything in public/ is exported. Keep local staging in ignored private_upload/ or scratch/.
+
+This site uses Google Analytics to understand visitor traffic. No personal data is sold.
 
 ## Deployment
 
@@ -78,4 +80,3 @@ See docs/portfolio-review.md for the overhaul record and remaining maintenance c
 [![Contact Email](https://img.shields.io/badge/Email-chkamran32b%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:chkamran32b@gmail.com)
 
 </div>
-

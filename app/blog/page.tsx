@@ -1,5 +1,6 @@
 import { Metadata } from "next";
-import Blog from "@/components/Blog";
+import { getBlogPosts } from "@/lib/blog";
+import BlogList from "@/components/BlogList";
 
 export const metadata: Metadata = {
   title: "Blog | Muhammad Kamran Ashraf",
@@ -7,5 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndex() {
-  return <Blog />;
+  const posts = getBlogPosts();
+  return <BlogList posts={posts} />;
 }

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kamranashraf.is-a.dev/sitemap.xml

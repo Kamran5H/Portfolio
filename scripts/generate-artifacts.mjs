@@ -37,6 +37,18 @@ const text = (value, x, y, size = 15, colour = "#52635f", limit = 38) =>
     )
     .join("")}</text>`;
 fs.mkdirSync("public/artifacts", { recursive: true });
+
+// Remove stale artifact SVGs
+const validArtifactIds = new Set(artifacts.map((a) => a.id));
+const existingFiles = fs.readdirSync("public/artifacts").filter((f) => f.endsWith(".svg"));
+for (const file of existingFiles) {
+  const id = file.replace(/\.svg$/, "");
+  if (!validArtifactIds.has(id)) {
+    fs.unlinkSync(path.join("public/artifacts", file));
+    console.log(`Removed stale artifact: ${file}`);
+  }
+}
+
 for (const artifact of artifacts) {
   const project = projects.find((p) => p.id === artifact.id);
   const cards = artifact.stages

@@ -7,7 +7,8 @@ import ThemeToggle from "./ThemeToggle";
 const LINKS = [
   ["Research", "#research"],
   ["Software", "#work"],
-  ["Background", "#background"],
+  ["Methods", "#stack"],
+  ["Collection", "#lab"],
   ["Blog", "/blog"],
   ["Contact", "#contact"],
 ];

@@ -60,39 +60,19 @@
     "id": "ai-coding",
     "name": "AI-Coding",
     "discipline": "AI & Developer Tools",
-    "hook": "A local coding agent with a browser interface, streamed responses, and human approval before shell commands — built for researchers who want AI assistance without cloud dependency.",
+    "hook": "A local browser UI that runs vendor CLIs (Claude Code, Codex, Gemini) and OpenRouter models, with human approval before every shell command.",
     "status": "OPEN SOURCE",
-    "stack": ["JavaScript", "Node.js", "Express", "Server-Sent Events", "Playwright"],
+    "stack": ["JavaScript", "Node.js", "Express", "Server-Sent Events"],
     "repo": "https://github.com/Kamran5H/AI-Coding",
     "deepDive": {
       "problem": "Most AI coding agents require cloud APIs and opaque tool loops. Researchers need transparent, locally-run assistants that respect approval gates for code execution.",
-      "architecture": "A Node.js/Express server streams agent responses via Server-Sent Events. The agent reads and edits project files through a tool loop. Its web interface shows progress and asks a human to approve shell commands before execution. Source and setup notes document the tool loop, workspace restrictions, and approval flow.",
-      "impact": "Provides a fully local coding agent with browser UI, approval-gated shell execution, and file read/write capabilities. No external API keys required for core loop; works with local LLMs via Ollama or cloud APIs by choice.",
+      "architecture": "A Node.js/Express server streams agent responses via Server-Sent Events. The agent reads and edits project files through a tool loop. Its web interface shows progress and asks a human to approve shell commands before execution. It drives the official Claude Code, Codex, and Gemini CLIs (signed in with the user's own plans) plus OpenRouter via OPENROUTER_API_KEY.",
+      "impact": "Provides a local browser UI for running vendor CLIs and OpenRouter models, with approval-gated shell execution and file read/write capabilities. External API keys are required for the vendor CLIs and OpenRouter.",
       "highlights": [
         "Browser-based UI with streamed responses",
         "Human approval required for every shell command",
-        "Local-first: works with Ollama or API keys by choice",
+        "Runs official Claude Code, Codex, Gemini CLIs and OpenRouter",
         "File read/write/edit tool loop"
-      ]
-    }
-  },
-  {
-    "id": "facebook-cleaner",
-    "name": "Facebook Cleaner",
-    "discipline": "Browser Automation",
-    "hook": "A Python/Playwright automation suite for bulk triaging Facebook friends, groups, and pages — turning manual account cleanup into a reproducible, auditable workflow.",
-    "status": "OPEN SOURCE",
-    "stack": ["Python", "Playwright", "AsyncIO", "Web Automation"],
-    "repo": "https://github.com/Kamran5H/FacebookCleaner",
-    "deepDive": {
-      "problem": "Facebook's native tools don't support bulk friend/group/page management. Manual cleanup is tedious, error-prone, and leaves no audit trail.",
-      "architecture": "Playwright drives a real browser session with authenticated user context. The tool enumerates friends/groups/pages, applies user-defined filters (inactivity, mutual friends, group activity), and executes bulk actions with confirmation prompts. All actions logged for audit.",
-      "impact": "Enables researchers and professionals to clean up years of social clutter in minutes. Exports audit logs (CSV/JSON) showing every action taken. Respects Facebook's rate limits and ToS boundaries.",
-      "highlights": [
-        "Bulk friend/group/page triage with filters",
-        "Playwright-based real browser automation",
-        "Audit log export (CSV/JSON)",
-        "Rate-limit aware, confirmation-gated actions"
       ]
     }
   }

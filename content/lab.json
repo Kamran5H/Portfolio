@@ -115,5 +115,14 @@
     "lang": "Python",
     "status": "OPEN SOURCE",
     "repo": "https://github.com/Kamran5H/Early-Coding-Archive"
+  },
+  {
+    "id": "facebook-cleaner",
+    "name": "Facebook Cleaner",
+    "line": "FastAPI local backend + browser extension/in-tab collector + Playwright scanner for Facebook friend/group/page triage. Automation may break Facebook's Terms of Service.",
+    "category": "Automation",
+    "lang": "Python",
+    "status": "OPEN SOURCE",
+    "repo": "https://github.com/Kamran5H/FacebookCleaner"
   }
 ]

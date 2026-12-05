@@ -3,10 +3,12 @@ title: "Setting Up a Reproducible Quantum ESPRESSO Workflow for MOF Electrocatal
 date: "2026-12-04"
 category: "Curricular"
 tags: ["Quantum ESPRESSO", "DFT", "MOF", "Electrocatalysis", "Reproducibility"]
-excerpt: "How I structure DFT calculations for Ce-doped NiCo-MOFs — from input generation to convergence testing and result archival."
+excerpt: "A template for structuring DFT calculations for Ce-doped NiCo-MOFs — from input generation to convergence testing and result archival."
 ---
 
-When modelling Ce-doped NiCo-MOFs for OER/HER electrocatalysis, reproducibility isn't optional — it's the difference between a usable dataset and a frustrating dead end. Here's the workflow I've converged on.
+> **Note:** This post is a template/guide. Parameter values (ecutwfc 60, ecutrho 240, SG15 ONCV, QE 7.2, DFT-D3) are illustrative — `TODO(owner)` confirm they match the actual computational setup.
+
+When modelling Ce-doped NiCo-MOFs for OER/HER electrocatalysis, reproducibility isn't optional — it's the difference between a usable dataset and a frustrating dead end. Here's a template workflow for structuring such calculations.
 
 ## 1. Project Structure
 
@@ -30,7 +32,7 @@ NiCo-MOF-Ce/
 
 ## 2. Pseudopotential Consistency
 
-Use **one pseudopotential set per project**. I standardize on SG15 ONCV (PBE) for transition metals and Ce. Mixing pseudo families introduces systematic errors larger than your doping effects.
+Use **one pseudopotential set per project**. Standardizing on SG15 ONCV (PBE) for transition metals and Ce is a common choice. Mixing pseudo families introduces systematic errors larger than doping effects.
 
 ```bash
 # Verify pseudo versions in metadata.json
@@ -57,7 +59,7 @@ Before any production run:
 | `ecutrho` | 4× ecutwfc | Fixed ratio |
 | k-points  | Γ-only → 4×4×4 | ΔE < 2 meV/atom |
 
-**Automate this.** My `scripts/convergence_test.py` runs the grid and outputs a CSV. No manual checking.
+**Automate this.** A `scripts/convergence_test.py` script can run the grid and output a CSV. No manual checking.
 
 ## 4. Geometry Optimization First
 
@@ -129,9 +131,9 @@ Every calculation directory gets a `metadata.json`:
   "pseudopotentials": "SG15_ONCV_PBE_v1.2",
   "qe_version": "7.2",
   "date": "2026-12-04",
-  "git_commit": "a1b2c3d",
+  "git_commit": "<commit>",
   "converged": true,
-  "total_energy": -12345.6789
+  "total_energy": "<energy>"
 }
 ```
 
@@ -158,6 +160,4 @@ Inputs, scripts, metadata → Git. Results → Git LFS or institutional storage 
 
 ---
 
-**Next post:** Parsing Quantum ESPRESSO output with Python — automated extraction of band gaps, magnetic moments, and projected DOS for high-throughput screening.
-
-*Questions? Open an issue on [GitHub](https://github.com/Kamran5H) or email me.*
+Questions? Open an issue on [GitHub](https://github.com/Kamran5H) or email [chkamran32b@gmail.com](mailto:chkamran32b@gmail.com).

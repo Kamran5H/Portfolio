@@ -69,7 +69,7 @@ const rooms = [
 ];
 
 type View = "studio" | "reading";
-let fallbackView: View = "studio";
+let fallbackView: View = "reading";
 function getView(): View {
   let saved: string | null = fallbackView;
   try {
@@ -418,10 +418,10 @@ export default function PortfolioExperience({
       </div>
       {mode === "reading" && (
         <button
-          className="return-to-studio"
+          className="enter-studio-btn"
           onClick={() => changeView("studio")}
         >
-          Enter 3D studio ↗
+          Explore the 3D studio ↗
         </button>
       )}
     </>
