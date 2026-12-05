@@ -874,7 +874,7 @@ summary:hover {
   gap: 80px;
   padding: 75px 0 55px;
 }
-.background-block h3 {
+.background-block h2 {
   font-size: 36px;
   margin: 18px 0;
   line-height: 1.15;
@@ -2205,7 +2205,7 @@ a.contact-channel:hover {
     gap: 35px;
     padding-block: 55px 40px;
   }
-  .background-block h3 {
+  .background-block h2 {
     font-size: 33px;
   }
   .timeline li {
