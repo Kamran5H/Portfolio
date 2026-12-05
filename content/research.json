@@ -1,26 +1,17 @@
 [
   {
-    "id": "electrocatalysis",
+    "id": "mphil-electrocatalysis-dft",
     "category": "MPhil research",
     "title": "Ce-doped NiCo metal–organic frameworks for electrocatalysis",
-    "status": "Manuscript in preparation",
-    "summary": "Investigating how cerium incorporation in NiCo metal–organic frameworks modulates electrocatalytic behaviour for oxygen and hydrogen evolution reactions. Supervised by Prof. Dr. Safeer Ahmed at QAU. Manuscript in preparation combining experimental synthesis, electrochemical characterization, and DFT insights.",
+    "status": "Ongoing — `TODO(owner)` confirm manuscript status",
+    "summary": "Investigating how cerium incorporation in NiCo metal–organic frameworks modulates electrocatalytic behaviour for oxygen and hydrogen evolution reactions. Supervised by Prof. Dr. Safeer Ahmed at QAU. Combines experimental synthesis, electrochemical characterization, and DFT insights.",
     "methods": [
       "Electrocatalysis (OER/HER)",
       "Metal–organic frameworks synthesis",
       "Structure–property relationships",
-      "Quantum ESPRESSO DFT"
+      "Quantum ESPRESSO DFT",
+      "Electronic structure & adsorption energetics"
     ],
-    "vaultTargetId": "research-dossier",
-    "manuscript": "Cerium Perspective Partial Recovery / Final manuscript.pdf"
-  },
-  {
-    "id": "dft-modelling",
-    "category": "Computational chemistry",
-    "title": "Electronic structure & adsorption energetics of Ce-NiCo-MOFs",
-    "status": "Manuscript in preparation",
-    "summary": "Density functional theory workflows in Quantum ESPRESSO exploring how Ce doping alters electronic structure, adsorption energetics, and charge transfer in NiCo-MOF electrocatalysts. Connecting atomistic modelling with experimental OER/HER overpotentials.",
-    "methods": ["Quantum ESPRESSO", "DFT modelling", "Electronic structure", "Adsorption energy calculations"],
     "vaultTargetId": "research-dossier"
   },
   {

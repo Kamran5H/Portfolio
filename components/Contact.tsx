@@ -22,7 +22,7 @@ export default function Contact() {
     <footer id="contact" className="section-shell contact-section">
       <div className="contact-top">
         <div>
-          <p className="eyebrow">05 / Get in touch</p>
+          <p className="eyebrow">06 / Get in touch</p>
           <h2 className="display">
             Let’s move good
             <br />
@@ -93,6 +93,9 @@ export default function Contact() {
       </div>
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Muhammad Kamran Ashraf</p>
+        <p className="privacy-note">
+          This site uses Google Analytics to understand visitor traffic. No personal data is sold.
+        </p>
         <nav aria-label="Professional profiles">
           {SOCIALS.map(([label, href]) => (
             <a

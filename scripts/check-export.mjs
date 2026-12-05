@@ -112,6 +112,21 @@ try {
     ["certificate-presentation.jpg", "kamran-portrait-4k.png"],
     "Unexpected orphan images in export: " + exportedImages.join(", "),
   );
+
+  // Check for unreferenced artifact files
+  const exportedArtifacts = walk(path.join(root, "artifacts"))
+    .map((p) => path.relative(path.join(root, "artifacts"), p).replace(/\\/g, "/"))
+    .filter((f) => f.endsWith(".svg"))
+    .sort();
+  const artifactsData = JSON.parse(fs.readFileSync("content/artifacts.json", "utf8"));
+  const expectedArtifacts = artifactsData.map((a) => `${a.id}.svg`).sort();
+  assert.deepEqual(
+    exportedArtifacts,
+    expectedArtifacts,
+    "Unexpected orphan artifacts in export: " +
+      exportedArtifacts.filter((a) => !expectedArtifacts.includes(a)).join(", "),
+  );
+
   console.log(
     "Static export verified: page structure, metadata, navigation, local assets, CV, true 404, and Azure configuration.",
   );

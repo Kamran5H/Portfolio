@@ -1,9 +1,45 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import matter from "gray-matter";
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(path.join("content", name + ".json"), "utf8"));
+
+const BLOG_DIR = path.join("content", "blog");
+const validCategories = ["Curricular", "Co-curricular"];
+
+function validateBlogPosts() {
+  if (!fs.existsSync(BLOG_DIR)) return;
+
+  const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".md"));
+
+  for (const file of files) {
+    const fullPath = path.join(BLOG_DIR, file);
+    const fileContents = fs.readFileSync(fullPath, "utf8");
+    const { data } = matter(fileContents);
+
+    assert(data.title, `${file}: title is required`);
+    assert(typeof data.title === "string" && data.title.trim(), `${file}: title must be non-empty text`);
+
+    assert(data.date, `${file}: date is required`);
+    assert(typeof data.date === "string", `${file}: date must be a string`);
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(data.date), `${file}: date must be ISO format (YYYY-MM-DD)`);
+
+    assert(data.category, `${file}: category is required`);
+    assert(validCategories.includes(data.category), `${file}: category must be one of ${validCategories.join(", ")}`);
+
+    assert(data.excerpt, `${file}: excerpt is required`);
+    assert(typeof data.excerpt === "string" && data.excerpt.trim(), `${file}: excerpt must be non-empty text`);
+
+    assert(data.tags, `${file}: tags array is required`);
+    assert(Array.isArray(data.tags), `${file}: tags must be an array`);
+    assert(data.tags.length > 0, `${file}: tags array must not be empty`);
+    data.tags.forEach((tag, i) => {
+      assert(typeof tag === "string" && tag.trim(), `${file}: tags[${i}] must be non-empty text`);
+    });
+  }
+}
 const text = (value, label) =>
   assert(
     typeof value === "string" && value.trim(),
@@ -26,6 +62,8 @@ const statuses = ["LIVE", "PRODUCTION", "OPEN SOURCE", "PRIVATE"];
 const categories = ["Research", "Browser", "Automation", "Desktop", "AI"];
 
 try {
+  validateBlogPosts();
+
   const site = read("site"),
     projects = read("projects"),
     lab = read("lab"),

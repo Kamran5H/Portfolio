@@ -85,7 +85,7 @@ export default function Lab() {
       <div className="section-shell section-space">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">04 / Software collection</p>
+            <p className="eyebrow">05 / Software collection</p>
             <h2 id="lab-title" className="display" tabIndex={-1} ref={heading}>
               The wider
               <br />

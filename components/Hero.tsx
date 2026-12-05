@@ -40,10 +40,16 @@ export default function Hero() {
           </a>
           <CVButton />
         </div>
+        <div className="action-row">
+          <a
+            className="btn btn-ghost enter-studio-btn"
+            href="#studio-entrance"
+            id="enter-studio-hero"
+          >
+            Explore the 3D studio <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <div className="hero-context">
-          <p>
-            Supervised by <strong>Prof. Dr. Safeer Ahmed</strong>
-          </p>
           <a href="#contact">
             Research, scientific software &amp; collaboration{" "}
             <span aria-hidden="true">↗</span>

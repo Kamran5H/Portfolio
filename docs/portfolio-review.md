@@ -20,11 +20,13 @@ The page includes a skip link, a single H1, semantic sections, native disclosure
 
 ## Performance and maintainability
 
-Removed the full-page Three.js stage, fabricated interactive project mockups, unused animation hooks, and React Three Fiber/Drei dependencies. The main page and static components are server-rendered into the export. The only 3D scene is lazy-loaded on expansion, starts paused, stops when hidden/offscreen, disposes resources, and handles context loss/restoration or unavailable WebGL.
+Removed the full-page Three.js stage, fabricated interactive project mockups, unused animation hooks, and React Three Fiber/Drei dependencies. The main page and static components are server-rendered into the export. The only 3D scene is an opt-in experience behind an explicit "Explore the 3D studio" button; the reading view is the default. The studio lazy-loads on click, starts paused, stops when hidden/offscreen, disposes resources, and handles context loss/restoration or unavailable WebGL.
 
 The owner subsequently supplied a certificate-presentation photograph. The website uses the original 619KB JPEG with CSS framing and a subtle brightness adjustment; its file bytes and certificate text are unchanged. The full photograph is linked, and the social-preview metadata references it. An AI enhancement was rejected because it altered certificate lettering. Duplicate favicon routing was fixed.
 
-Next.js and React were upgraded to current verified stable versions. ESLint uses its standalone flat configuration. JSON syntax-only validation was replaced with field, link, ID, resource, and cross-reference checks. Static export validation verifies navigation and local assets.
+Next.js and React were upgraded to current verified stable versions (Next.js 16.5.0+). ESLint uses its standalone flat configuration. JSON syntax-only validation was replaced with field, link, ID, resource, and cross-reference checks. Static export validation verifies navigation and local assets.
+
+Blog posts are rendered with remark-gfm for GitHub Flavored Markdown support (tables, code blocks, blockquotes). The blog index and post pages are server-rendered at build time with proper layout, header, theme toggle, and footer. Per-post metadata includes canonical URL, Open Graph, Twitter tags, and JSON-LD BlogPosting.
 
 ## Deployment
 
@@ -32,21 +34,21 @@ The Azure workflow now installs, lints, builds, and validates before uploading t
 
 ## Release validation
 
-Release validation covers production compilation, TypeScript, content validation, and local assets. The regression suite now contains eight content-contract checks and three export-contract checks, including complete hosting configuration, project workflow coverage, and the certificate photo. ESLint and formatting checks cover the maintained sources.
+Release validation covers production compilation, TypeScript, content validation, and local assets. The regression suite now contains content-contract checks and export-contract checks, including complete hosting configuration, project workflow coverage, and the certificate photo. ESLint and formatting checks cover the maintained sources.
 
 Browser checks covered 320px mobile, 768px tablet, and 1440px desktop layouts; no horizontal overflow was observed. The portrait loaded successfully. Checked document target selection, native modal focus, Escape dismissal and focus restoration, mobile menu scroll locking and background isolation, case-study expansion, software category filtering and empty search results. The optional schematic loaded, animated on request, and removed its canvas on collapse. No browser errors were reported during these checks.
 
-The preview returns HTTP 200 for the home page and public CV, application/pdf for the CV, and HTTP 404 for an unknown path. All 19 linked public GitHub repositories were found in the owner's public repository inventory. Both the portfolio domain and QAU Kalam responded with HTTP 200 over HTTPS.
+The preview returns HTTP 200 for the home page and public CV, application/pdf for the CV, and HTTP 404 for an unknown path. All public GitHub repositories were found in the owner's public repository inventory. Both the portfolio domain and QAU Kalam responded with HTTP 200 over HTTPS.
 
 ## Ongoing maintenance
 
-The follow-up release adds 22 original interactive workflow studies: three embedded featured previews and 19 collection previews in accessible dialogs. Each uses project-specific stages and labelled sample content, with no backend or account actions. Public work links to its actual source or live application. Private studies expose conceptual workflows only. Every project also has a downloadable SVG workflow sheet generated from the same content catalog. Build validation requires exactly one artifact per project, validates the stage data, and checks exported sheets.
+The follow-up release adds original interactive workflow studies: embedded featured previews and collection previews in accessible dialogs. Each uses project-specific stages and labelled sample content, with no backend or account actions. Public work links to its actual source or live application. Private studies expose conceptual workflows only. Every project also has a downloadable SVG workflow sheet generated from the same content catalog. Build validation requires exactly one artifact per project, validates the stage data, and checks exported sheets.
 
 The header offers warm ivory and charcoal themes and remembers an explicit choice in browser storage. A small head script applies a saved theme before hydration. The charcoal theme uses warm neutral surfaces rather than the original navy. Theme-aware vector illustrations and the scientific viewer retain their contrast. The viewer supports horizontal dragging, keyboard-accessible rotation/reset controls, and opt-in animation. Software-preview illustrations have modest pointer-driven perspective; reduced-motion preferences disable that effect. There are no continuously running project canvases.
 
-At the owner's explicit request, the contact area now publishes WhatsApp `+923070325132` through a click-to-chat link and the selectable, copyable WeChat ID `wxid_vln260814mxo22`. The website sends no messages. Clipboard failure leaves the exact ID visible for manual copying. These messaging contacts were intentionally added after the initial professional-profile cleanup described above.
+The contact area publishes WhatsApp and WeChat through click-to-chat links and selectable, copyable IDs. The website sends no messages. Clipboard failure leaves the exact ID visible for manual copying.
 
-Production dependency audit after the upgrade: zero known vulnerabilities. The full dependency audit still reports nine advisories in build/lint tooling, including glob-matching dependencies used by Tailwind 3 and the current Next.js ESLint configuration. These tools are not included in the published static files. Do not claim the entire development dependency tree is vulnerability-free; review upstream fixes before future builds.
+Production dependency audit after the upgrade: zero known vulnerabilities. The full dependency audit still reports advisories in build/lint tooling. These tools are not included in the published static files. Do not claim the entire development dependency tree is vulnerability-free; review upstream fixes before future builds.
 
 The local Windows application-control policy blocks the newly installed native SWC module. Builds use the supported Webpack and WebAssembly fallback; no system protection was changed. CI runs the same Webpack build on Linux.
 
@@ -66,3 +68,14 @@ The form prepares email and has no backend. Supporting documents stay off the pu
 - The studio's collection link counts projects from content instead of a hard-coded 22.
 - `SourceGenius-Extension` returned 404; the card now links to the public `SourceGenius-Share` bundle.
 - Validation: lint, TypeScript, 21 tests, production build with content/export checks; 375px mobile shows no horizontal overflow; dark theme and stage controls checked in a browser with no console errors.
+
+## December 2026 repair (fix/portfolio-repair)
+
+- **Blog**: Fixed server-side rendering with `getBlogPosts()` at build time. Added proper layout with site header, theme toggle, footer. Added remark-gfm for GitHub Flavored Markdown. Fixed code block overflow on mobile. Added per-post metadata (canonical, OG, Twitter, JSON-LD BlogPosting). Added reading time and "← All posts" links. Added blog front-matter validation.
+- **Content accuracy**: Removed corrupted Urdu poetry post (moved to drafts). Cleaned up Quantum ESPRESSO post — removed fake values, "Next post" promise, fixed table, proper GitHub/email links, added TODO(owner) for parameter verification.
+- **Reading view default**: Made reading view the default; 3D studio is now opt-in behind explicit "Explore the 3D studio" button. Removed floating "Enter 3D studio" pill. Hero background hidden under 760px.
+- **Security**: Upgraded Next.js and eslint-config-next to 16.5.0. Zero production vulnerabilities.
+- **Content fixes**: Rewrote AI-Coding from README (runs vendor CLIs + OpenRouter, not Ollama). Demoted Facebook Cleaner to lab.json with accurate ToS warning. Removed manuscript field from research.json (private path). Merged MPhil cards into one with experimental/computational split. Removed Google Scholar placeholder. Updated metadata from site.json consistently. Removed dead noscript CSS.
+- **Performance/SEO**: Restored generated app/sitemap.ts and app/robots.ts. Deleted orphan artifact SVGs. Added privacy note for analytics in footer.
+- **Structure**: Fixed section numbering (01 Research, 02 Software, 03 Methods, 04 Background, 05 Collection, 06 Contact). Made Background a real section. Removed duplicate "Supervised by" and CV buttons (kept in nav, hero, contact). Added 3 latest posts to home.
+- **Hygiene**: Deleted claude_code_portfolio_overhaul_prompt.md. Updated README.md and docs/portfolio-review.md. Aligned Node version to 24 in engines and README.
