@@ -2,6 +2,8 @@ import { MetadataRoute } from "next";
 import { getBlogPosts } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = SITE.siteUrl;
   const posts = getBlogPosts();
