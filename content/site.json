@@ -36,7 +36,7 @@
     }
   ],
   "focus": [
-    "Electrocatalysis (OER/HER)",
+    "Electrocatalysis (OER/ORR)",
     "DFT modelling (Quantum ESPRESSO)",
     "Energy materials (MOFs, oxides)",
     "Scientific software (Python, TypeScript)"
