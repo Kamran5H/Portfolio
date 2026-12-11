@@ -1,22 +1,44 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { CV } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 
+// Section links start with "/" so they also work on /blog pages, where the
+// sections do not exist. On the home page "/#x" is a same-page jump.
 const LINKS = [
-  ["Research", "#research"],
-  ["Software", "#work"],
-  ["Methods", "#stack"],
-  ["Collection", "#lab"],
+  ["Research", "/#research"],
+  ["Software", "/#work"],
+  ["Methods", "/#stack"],
+  ["Collection", "/#lab"],
   ["Blog", "/blog"],
-  ["Contact", "#contact"],
+  ["Contact", "/#contact"],
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // The page uses smooth scrolling. On Back/Forward that makes the browser
+    // glide slowly back to the old position, so jump straight there instead.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const instantRestore = () => {
+      const root = document.documentElement;
+      root.style.scrollBehavior = "auto";
+      clearTimeout(timer);
+      timer = setTimeout(
+        () => root.style.removeProperty("scroll-behavior"),
+        800,
+      );
+    };
+    window.addEventListener("popstate", instantRestore);
+    return () => {
+      window.removeEventListener("popstate", instantRestore);
+      clearTimeout(timer);
+    };
+  }, []);
   useEffect(() => {
     if (!open) return;
     const media = window.matchMedia("(min-width: 901px)");
@@ -64,9 +86,9 @@ export default function Nav() {
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <a
+        <Link
           className="brand"
-          href="#top"
+          href="/#top"
           onClick={() => setOpen(false)}
           aria-label="Muhammad Kamran Ashraf, home"
         >
@@ -76,7 +98,7 @@ export default function Nav() {
           <span className="brand-caption">
             A Programmer Chemist’s Portfolio
           </span>
-        </a>
+        </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {LINKS.map(([label, href]) => (
             <a key={href} href={href}>
@@ -116,7 +138,7 @@ export default function Nav() {
             <a key={href} href={href} onClick={() => setOpen(false)}>
               <span className="eyebrow">0{i + 1}</span>
               {label}
-              {href.startsWith("/") ? "" : <span aria-hidden="true">↗</span>}
+              {href === "/blog" ? "" : <span aria-hidden="true">↗</span>}
             </a>
           ))}
           <a
