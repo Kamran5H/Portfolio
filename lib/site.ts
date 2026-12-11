@@ -2,6 +2,7 @@ import siteData from "@/content/site.json";
 import projectsData from "@/content/projects.json";
 import labData from "@/content/lab.json";
 import vaultData from "@/content/vault.json";
+import credentialsData from "@/content/credentials.json";
 import artifactsData from "@/content/artifacts.json";
 
 export type Status = "LIVE" | "PRODUCTION" | "OPEN SOURCE" | "PRIVATE";
@@ -55,6 +56,15 @@ export interface VaultItem {
   blurb: string;
 }
 
+export interface Credential {
+  id: string;
+  group: string;
+  title: string;
+  issuer: string;
+  date: string;
+  onRequest: boolean;
+}
+
 export const SITE = siteData;
 export const CV = {
   href: siteData.cv.pdf,
@@ -75,6 +85,7 @@ export const FLAGSHIPS: Project[] = projectsData as Project[];
 export const REPOS: LabItem[] = labData as LabItem[];
 export const VAULT_ITEMS: VaultItem[] = vaultData;
 export const STACK = siteData.stack;
+export const CREDENTIALS: Credential[] = credentialsData;
 
 export interface ArtifactStage {
   label: string;

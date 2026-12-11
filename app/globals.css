@@ -916,6 +916,49 @@ summary:hover {
   color: var(--muted);
   margin: 4px 0 0;
 }
+.credentials {
+  padding-bottom: 60px;
+}
+.credentials-heading {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 6px 0 18px;
+}
+.credentials-group {
+  margin-top: 22px;
+}
+.credentials-group ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.credentials-group li {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.credentials-group li p {
+  margin: 0;
+  font-size: 14px;
+}
+.credential-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+.credentials-group .text-link {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .credentials-group li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
 .document-callout {
   display: flex;
   align-items: center;

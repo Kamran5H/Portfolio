@@ -4,6 +4,7 @@ import Work from "@/components/Work";
 import Lab from "@/components/Lab";
 import Stack from "@/components/Stack";
 import Research from "@/components/Research";
+import Credentials from "@/components/Credentials";
 import Contact from "@/components/Contact";
 import PortfolioExperience from "@/components/PortfolioExperience";
 
@@ -14,6 +15,7 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Research />
+        <Credentials />
         <Work />
         <Stack />
         <Lab />

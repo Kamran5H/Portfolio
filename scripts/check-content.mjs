@@ -31,7 +31,8 @@ try {
     lab = read("lab"),
     vault = read("vault"),
     research = read("research"),
-    artifacts = read("artifacts");
+    artifacts = read("artifacts"),
+    credentials = read("credentials");
   for (const field of ["first", "middle", "last", "urdu"])
     text(site.name[field], "name." + field);
   assert(
@@ -81,6 +82,7 @@ try {
     vault,
     research,
     artifacts,
+    credentials,
   })) {
     list(entries, label);
     unique(entries, label);
@@ -95,6 +97,20 @@ try {
       text(item[k], item.id + "." + k),
     ),
   );
+  credentials.forEach((c) => {
+    ["group", "title", "issuer", "date"].forEach((k) =>
+      text(c[k], c.id + "." + k),
+    );
+    assert(
+      typeof c.onRequest === "boolean",
+      c.id + ".onRequest must be true or false",
+    );
+    if (c.onRequest)
+      assert(
+        targets.has(c.id) || targets.has("certificates-bundle"),
+        c.id + " needs a request target",
+      );
+  });
   projects.forEach((p) => {
     ["name", "hook", "discipline"].forEach((k) => text(p[k], p.id + "." + k));
     assert(statuses.includes(p.status), "Unknown project status");

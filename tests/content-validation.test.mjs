@@ -92,3 +92,24 @@ test("WhatsApp links cannot silently contain a local or malformed number", () =>
     assert.equal(result.status, 1);
     assert.match(result.stderr, /international/);
   }));
+test("a certificate with no title is rejected", () =>
+  fixture(({ mutate, validate }) => {
+    mutate("credentials", (c) => (c[0].title = ""));
+    const result = validate();
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /title must be non-empty/);
+  }));
+test("a certificate cannot be on request without a request target", () =>
+  fixture(({ mutate, validate }) => {
+    mutate("vault", (v) => {
+      const keep = v.filter((i) => i.id !== "certificates-bundle");
+      v.length = 0;
+      v.push(...keep);
+    });
+    mutate("research", (r) =>
+      r.forEach((i) => (i.vaultTargetId = "cv-extended")),
+    );
+    const result = validate();
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /needs a request target/);
+  }));

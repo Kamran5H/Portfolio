@@ -1,19 +1,19 @@
 [
   {
     "id": "bs-degree",
-    "label": "Bachelor's degree",
+    "label": "BS Chemistry degree · CGPA 2.97 · 2020–2024",
     "group": "Degree",
     "blurb": "Four-year degree, original scan."
   },
   {
     "id": "bs-transcript",
-    "label": "Official transcript",
+    "label": "BS Chemistry transcript · CGPA 2.97 · 2020–2024",
     "group": "Degree",
     "blurb": "Detailed marks sheet for the bachelor's programme."
   },
   {
     "id": "associate-degree",
-    "label": "Associate degree result",
+    "label": "Associate Degree in Science · 418/800, II Div. · 2020–2022",
     "group": "Degree",
     "blurb": "Result intimation, original scan."
   },
@@ -28,6 +28,18 @@
     "label": "Teaching letter · 2019–22",
     "group": "Experience",
     "blurb": "Institutional experience letter."
+  },
+  {
+    "id": "pafda-internship",
+    "label": "CM Internship certificate · 2024–25",
+    "group": "Experience",
+    "blurb": "Internship certificate, original scan."
+  },
+  {
+    "id": "certificates-bundle",
+    "label": "Certificates & awards (scans)",
+    "group": "Profile",
+    "blurb": "Scans of the certificates and awards listed on this page."
   },
   {
     "id": "research-dossier",
