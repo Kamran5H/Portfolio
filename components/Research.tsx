@@ -130,7 +130,7 @@ export default function Research() {
             <figcaption>
               <span className="eyebrow">Milestone</span>
               Certificate of participation, LaTeX training workshop on writing
-              research papers and theses. Quaid-i-Azam University.
+              research papers and theses. PASTIC.
             </figcaption>
           </figure>
         </div>
