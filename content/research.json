@@ -2,15 +2,15 @@
   {
     "id": "mphil-electrocatalysis-dft",
     "category": "MPhil research",
-    "title": "Ce-doped NiCo metal–organic frameworks for electrocatalysis",
+    "title": "Tuning the Electrocatalytic Activity of NiCo-MOF through Cerium Redox Couple for Zn Air Battery: A DFT Study",
     "status": "Ongoing",
-    "summary": "Investigating how cerium incorporation in NiCo metal–organic frameworks modulates electrocatalytic behaviour for oxygen and hydrogen evolution reactions. Supervised by Prof. Dr. Safeer Ahmed at QAU. Combines experimental synthesis, electrochemical characterization, and DFT insights.",
+    "summary": "A DFT study of how a cerium redox couple tunes the electrocatalytic activity of NiCo metal–organic frameworks for Zn–air batteries, which need both oxygen evolution and oxygen reduction. Supervised by Prof. Dr. Safeer Ahmed at QAU.",
     "methods": [
-      "Electrocatalysis (OER/HER)",
-      "Metal–organic frameworks synthesis",
-      "Structure–property relationships",
+      "Electrocatalysis (OER / ORR)",
+      "Ce³⁺/Ce⁴⁺ redox couple",
       "Quantum ESPRESSO DFT",
-      "Electronic structure & adsorption energetics"
+      "Electronic structure & adsorption energetics",
+      "Structure–property relationships"
     ],
     "vaultTargetId": "research-dossier"
   },

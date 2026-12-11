@@ -35,7 +35,7 @@ const rooms = [
     name: "Research bench",
     label: "01 / Investigate",
     title: "From structure to possibility.",
-    text: "Ce-doped NiCo metal–organic frameworks for electrocatalysis. Experimental questions meet computational chemistry under the supervision of Prof. Dr. Safeer Ahmed.",
+    text: "Ce-doped NiCo-MOF electrocatalysts for Zn–air batteries, studied by density functional theory under the supervision of Prof. Dr. Safeer Ahmed.",
     target: "research",
     action: "Explore the research",
   },
@@ -100,7 +100,11 @@ export default function PortfolioExperience({
 }: {
   children: ReactNode;
 }) {
-  const mode = useSyncExternalStore(subscribe, getView, () => "reading" as View);
+  const mode = useSyncExternalStore(
+    subscribe,
+    getView,
+    () => "reading" as View,
+  );
   const [active, setActive] = useState(0);
   const [unavailable, setUnavailable] = useState(false);
   const journey = useRef<((position: number) => void) | null>(null);

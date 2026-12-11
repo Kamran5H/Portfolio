@@ -1,7 +1,8 @@
 /**
- * Conceptual water-splitting sketch for the MPhil card: a MOF-coated anode
- * evolving O₂ (OER) and a cathode evolving H₂ (HER), with a schematic
- * polarisation curve. Illustrative only — no measured data.
+ * Conceptual Zn–air sketch for the MPhil card: a MOF-coated air electrode
+ * (oxygen reduction on discharge, oxygen evolution on charge) facing a zinc
+ * electrode, with a schematic polarisation curve. Illustrative only — no
+ * measured data.
  */
 export default function ResearchSketch() {
   const o2 = [
@@ -11,20 +12,12 @@ export default function ResearchSketch() {
     [94, 0.6],
     [76, 1.7],
   ];
-  const h2 = [
-    [222, 0.3],
-    [236, 1.4],
-    [214, 2.4],
-    [244, 0.9],
-    [228, 2],
-    [250, 2.8],
-  ];
   return (
     <figure className="research-sketch">
       <svg viewBox="0 0 420 150" role="img" aria-labelledby="sketch-title">
         <title id="sketch-title">
-          Illustrative water-splitting cell: oxygen evolution at a MOF-coated
-          anode, hydrogen evolution at the cathode, and a schematic polarisation
+          Illustrative Zn–air cell: a MOF-coated air electrode where oxygen is
+          reduced and evolved, a zinc electrode, and a schematic polarisation
           curve.
         </title>
         {/* electrolyte */}
@@ -80,24 +73,14 @@ export default function ResearchSketch() {
             style={{ animationDelay: `${d}s` }}
           />
         ))}
-        {h2.map(([x, d], i) => (
-          <circle
-            key={`h${i}`}
-            cx={x}
-            cy="66"
-            r={2 + (i % 2)}
-            className="sketch-bubble sketch-bubble-h"
-            style={{ animationDelay: `${d}s` }}
-          />
-        ))}
         <text x="80" y="16" className="sketch-label" textAnchor="middle">
-          OER · O₂
+          ORR / OER · O₂
         </text>
         <text x="230" y="16" className="sketch-label" textAnchor="middle">
-          HER · H₂
+          Zn
         </text>
         <text x="155" y="100" className="sketch-label" textAnchor="middle">
-          H₂O
+          electrolyte
         </text>
         {/* polarisation curve */}
         <path d="M304 128V34M304 128h96" className="sketch-axis" />
