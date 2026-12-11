@@ -24,7 +24,7 @@ npm run build
 npm start
 ```
 
-The build validates content, runs Next.js compilation and TypeScript checks, generates static files in out/, and checks navigation, metadata, local assets, the CV, the 404 page, and Azure configuration. npm start serves that exact export at http://127.0.0.1:3100. Set PORT to choose another port. npm run typecheck is available independently.
+The build validates content, runs Next.js compilation and TypeScript checks, generates static files in out/, and checks navigation, metadata, local assets, the CV, the 404 page, and the hosting configuration. npm start serves that exact export at http://127.0.0.1:3100. Set PORT to choose another port. npm run typecheck is available independently.
 
 ## Content
 
@@ -52,11 +52,11 @@ Never place transcripts, identity documents, private research coordinates, crede
 
 ## Deployment
 
-GitHub Actions builds and deploys the static export to the existing Azure Static Web App after pushes to main. Both CI and the deploy workflow use Node 24, npm ci, lint, and the full build checks. The Azure job uploads the already-verified out/ directory, with no server-side Next.js runtime.
+GitHub Actions (.github/workflows/github-pages.yml) builds the static export and deploys it to GitHub Pages after pushes to main. The workflow uses Node 24, npm ci, tests, lint, and the full build checks, then uploads the already-verified out/ directory, with no server-side Next.js runtime. The CI Quality Gate workflow runs the same checks on pull requests.
 
-The existing repository secret AZURE_STATIC_WEB_APPS_API_TOKEN is required. No new Azure resource or hosting service is needed. The domain is configured in content/site.json; NEXT_PUBLIC_SITE_URL can override build metadata. Keep both aligned if the canonical domain changes.
+public/CNAME holds the custom domain (kamranashraf.is-a.dev) and public/.nojekyll stops Pages from hiding the _next/ folder; both are copied into out/. No secrets are needed. The domain is configured in content/site.json; NEXT_PUBLIC_SITE_URL can override build metadata. Keep both aligned if the canonical domain changes.
 
-staticwebapp.config.json supplies security headers, MIME types, and a real 404 response. Inline scripts/styles remain allowed for Next.js hydration and generated styling; the CSP also permits the Urdu font stylesheet from Google Fonts.
+staticwebapp.config.json was the Azure hosting config. GitHub Pages ignores it (no custom security headers, and the 404 page is the exported 404.html), but the export check still verifies it, so it is kept for now. See docs/github-pages-migration.md for the switch-over steps.
 
 See docs/portfolio-review.md for the overhaul record and remaining maintenance considerations.
 
@@ -71,11 +71,11 @@ See docs/portfolio-review.md for the overhaul record and remaining maintenance c
 <br/>
 
 ### 👨‍💻 **Developer:** [Kamran Ashraf](https://github.com/Kamran5H)
-*AI Systems Architect • Computational Physical Chemist • Automation Pioneer*
+
+_AI Systems Architect • Computational Physical Chemist • Automation Pioneer_
 
 [![Developer Profile](https://img.shields.io/badge/GitHub-Kamran5H-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Kamran5H)
 [![Developer Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Website-00F2FE?style=flat-square&logo=vercel&logoColor=black)](https://kamran5h.github.io/Portfolio/)
 [![Contact Email](https://img.shields.io/badge/Email-chkamran32b%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:chkamran32b@gmail.com)
 
 </div>
-
