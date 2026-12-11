@@ -31,7 +31,7 @@ LINKS = [
 D = "\u2013"  # en dash for ranges
 
 # ---- Content -------------------------------------------------------------
-# ("entry", title, organisation, date, [bullets]) | ("bullets", [str]) | ("kv", label, text)
+# ("entry", title, organisation, date, [bullets]) | ("bullets", [str]) | ("kv", label, text) | ("text", str)
 PROFILE = (
     "MPhil Chemistry student at Quaid-i-Azam University, Islamabad, working under Prof. Dr. Safeer Ahmed "
     "on the electrocatalytic activity of NiCo-MOF with a cerium redox couple for Zn-air batteries, "
@@ -92,11 +92,21 @@ SECTIONS = [
             "Taught Chemistry, Physics and Mathematics to matric classes; organised and mentored students for Naat and speech competitions."]),
         ("entry", "Private Tutoring", "Cambridge students; Beaconhouse students; Oxford Academy; Sunshine Academy", f"2020 {D} 2024", []),
     ]),
-    ("Scientific Software", [
+    ("Research Software Developed", [
+        ("text", "Sole developer of all projects below; source code at github.com/Kamran5H except where noted."),
         ("bullets", [
-            "Articles Downloader: finds scholarly papers across multiple databases, ranks results and exports open-access PDFs with citations (Python, SQLite).",
-            "QAU Kalam: university platform for student conversations, mentorship and campus information, live at qaukalam.me (FastAPI, PostgreSQL, Azure).",
-            "Subah TaskBook: offline daily planner that carries unfinished tasks forward, with a reflective journal (Electron)."]),
+            "Computational Chemistry Workspace (Python): developed workflows for Quantum ESPRESSO and ORCA modelling (private repository; details on request).",
+            "Articles Downloader (Python, SQLite): developed a literature-discovery application that searches nine scholarly sources, ranks results, filters by journal quartile and exports open-access PDFs and citations (BibTeX, RIS) to reference managers.",
+            "ReviewForge (Python): developed a config-driven pipeline for reproducible academic review drafts.",
+            "Research Daybook: developed an offline, single-file laboratory journal for research notes.",
+            "Early Coding Archive (Python): built a machine-learning model for boiling points and first Tkinter tools."]),
+    ]),
+    ("Other Software Developed", [
+        ("bullets", [
+            "QAU Kalam (FastAPI, PostgreSQL, Azure): developed and deployed a university platform for student conversations, mentorship and campus information, live at qaukalam.me.",
+            "Subah TaskBook (Electron): developed an offline daily planner that carries unfinished tasks forward, with a reflective journal.",
+            "AI-Coding (Node.js): developed a local coding agent with streamed responses and human approval before shell commands.",
+            "Humanizer Pro and Quidian Media Downloader (Python): developed a text-editing tool with configurable language-model providers, and media and playlist download workflows using yt-dlp, aria2c and FFmpeg."]),
     ]),
     ("Service and Leadership", [
         ("bullets", [
@@ -176,6 +186,8 @@ def build_pdf(out):
                 blocks.extend([bullet_para(b)] for b in it[1])
             elif it[0] == "kv":
                 blocks.append([Paragraph("<b>" + esc(it[1]) + ":</b> " + esc(it[2]), st["body"])])
+            elif it[0] == "text":
+                blocks.append([Paragraph(esc(it[1]), st["org"])])
         story.append(KeepTogether([heading(title)] + blocks[0]))
         for blk in blocks[1:]:
             story.append(KeepTogether(blk))
@@ -282,6 +294,10 @@ def build_docx(out):
                 p = d.add_paragraph()
                 runs(p, it[1] + ": ", bold=True)
                 runs(p, it[2])
+            elif it[0] == "text":
+                p = d.add_paragraph()
+                p.paragraph_format.keep_with_next = True
+                runs(p, it[1], color=muted, size=9.3)
     p = d.add_paragraph()
     p.paragraph_format.space_before = Pt(6)
     runs(p, FOOTNOTE, color=muted, size=9)
