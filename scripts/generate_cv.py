@@ -82,6 +82,7 @@ SECTIONS = [
         ("kv", "Computational", "Quantum ESPRESSO (DFT); Python (NumPy, SciPy, pandas); Origin; LaTeX (Overleaf); MS Office."),
         ("kv", "Laboratory", f"PalmSens potentiostat; UV{D}Vis and IR spectroscopy; spectrophotometer; polarimeter; viscometer; microwave synthesis."),
         ("kv", "Software", "TypeScript / JavaScript; React / Next.js; FastAPI; Electron; SQLite; PostgreSQL; Git."),
+        ("kv", "Languages", "English (proficiency letter, University of the Punjab); Urdu; Punjabi."),
     ]),
     ("Teaching and Professional Experience", [
         ("entry", "Chemistry Teacher, Matric and Inter", "Unique Science Academy, Unique Johar View Campus, Lahore", f"11 Jan 2024 {D} 21 Feb 2025", []),
