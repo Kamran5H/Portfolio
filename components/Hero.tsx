@@ -40,10 +40,16 @@ export default function Hero() {
           </a>
           <CVButton />
         </div>
+        <div className="action-row">
+          <a
+            className="btn btn-ghost enter-studio-btn"
+            href="#studio-entrance"
+            id="enter-studio-hero"
+          >
+            Explore the 3D studio <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <div className="hero-context">
-          <p>
-            Supervised by <strong>Prof. Dr. Safeer Ahmed</strong>
-          </p>
           <a href="#contact">
             Research, scientific software &amp; collaboration{" "}
             <span aria-hidden="true">↗</span>
@@ -59,20 +65,50 @@ export default function Hero() {
         </div>
         <a
           className="portrait-frame"
-          href="/images/kamran-portrait.jpg"
+          href="/images/kamran-portrait-4k.png"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="View full portrait of Muhammad Kamran Ashraf (opens in a new tab)"
         >
-          <Image
-            src="/images/kamran-portrait.jpg"
-            alt="Portrait of Muhammad Kamran Ashraf"
-            width={1024}
-            height={1024}
-            priority
-            sizes="(max-width: 760px) 90vw, 40vw"
-            className="portrait-image"
-          />
+          <picture>
+            <source
+              srcSet="/images/optimized/kamran-portrait-480.avif"
+              media="(max-width: 480px)"
+              type="image/avif"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-800.avif"
+              media="(max-width: 800px)"
+              type="image/avif"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-1200.avif"
+              type="image/avif"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-480.webp"
+              media="(max-width: 480px)"
+              type="image/webp"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-800.webp"
+              media="(max-width: 800px)"
+              type="image/webp"
+            />
+            <source
+              srcSet="/images/optimized/kamran-portrait-1200.webp"
+              type="image/webp"
+            />
+            <Image
+              src="/images/kamran-portrait-4k.png"
+              alt="Portrait of Muhammad Kamran Ashraf"
+              width={2000}
+              height={1908}
+              priority
+              sizes="(max-width: 760px) 90vw, 40vw"
+              className="portrait-image"
+            />
+          </picture>
         </a>
         <figcaption>
           <span>

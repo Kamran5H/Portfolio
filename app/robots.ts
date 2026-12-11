@@ -4,13 +4,13 @@ import { SITE } from "@/lib/site";
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE.siteUrl;
-
+  const siteUrl = SITE.siteUrl;
   return {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/artifacts/"],
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

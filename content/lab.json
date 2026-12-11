@@ -20,7 +20,7 @@
   {
     "id": "private-comp-chem",
     "name": "Computational Chemistry Workspace",
-    "line": "Private modelling workspace. Details open on request.",
+    "line": "Private modelling workspace (Quantum ESPRESSO, ORCA workflows). Details open on request.",
     "category": "Research",
     "lang": "Python",
     "status": "PRIVATE",
@@ -36,49 +36,13 @@
     "repo": "https://github.com/Kamran5H/SourceGenius"
   },
   {
-    "id": "source-genius-ext",
-    "name": "Source Genius Share",
-    "line": "Deployment bundle for the Source Genius MV3 extension and scraper.",
-    "category": "Browser",
-    "lang": "JavaScript",
-    "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/SourceGenius-Share"
-  },
-  {
     "id": "auto-clear",
     "name": "Auto Clear & Optimize",
-    "line": "One-click cache, cookie and history cleanup.",
+    "line": "One-click cache, cookie and history cleanup (MV3).",
     "category": "Browser",
     "lang": "JavaScript",
     "status": "OPEN SOURCE",
     "repo": "https://github.com/Kamran5H/AutoClearExtension"
-  },
-  {
-    "id": "tiktok-hunter",
-    "name": "TikTok Product Hunter",
-    "line": "Matches Amazon products to TikTok Shop listings.",
-    "category": "Automation",
-    "lang": "Python",
-    "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/TikTokProductHunter"
-  },
-  {
-    "id": "brand-scrapers",
-    "name": "Brand Scrapers",
-    "line": "ASIN scrapers, Keepa lookups, multi-thread cleaners.",
-    "category": "Automation",
-    "lang": "Python",
-    "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/BrandScrapers"
-  },
-  {
-    "id": "chrome-monitor",
-    "name": "Chrome Monitor",
-    "line": "Watches Chrome profiles, extensions and memory.",
-    "category": "Desktop",
-    "lang": "Python",
-    "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/ChromeMonitor"
   },
   {
     "id": "urdu-poetry-studio",
@@ -88,42 +52,6 @@
     "lang": "JavaScript",
     "status": "OPEN SOURCE",
     "repo": "https://github.com/Kamran5H/Urdu-Poetry-Studio"
-  },
-  {
-    "id": "early-coding",
-    "name": "Early Coding Archive",
-    "line": "First Tkinter tools and a boiling-point ML model.",
-    "category": "Desktop",
-    "lang": "Python",
-    "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/Early-Coding-Archive"
-  },
-  {
-    "id": "ai-coding",
-    "name": "AI-Coding",
-    "line": "Local coding agent with SSE streaming and approval gates.",
-    "category": "AI",
-    "lang": "JavaScript",
-    "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/AI-Coding"
-  },
-  {
-    "id": "videostudio",
-    "name": "VideoStudio",
-    "line": "Experiments with text- and image-to-video workflows and media processing.",
-    "category": "AI",
-    "lang": "Python",
-    "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/VideoStudio"
-  },
-  {
-    "id": "aura",
-    "name": "AURA",
-    "line": "Personal chief-of-staff agent for tasks and mail.",
-    "category": "AI",
-    "lang": "Python",
-    "status": "PRIVATE",
-    "locked": true
   },
   {
     "id": "gmail-zenith",
@@ -144,30 +72,57 @@
     "repo": "https://github.com/Kamran5H/DiskOptimizerPro"
   },
   {
-    "id": "facebook-cleaner",
-    "name": "Facebook Cleaner",
-    "line": "Bulk-triage friends, groups, and pages from an automated web GUI.",
-    "category": "Automation",
+    "id": "chrome-monitor",
+    "name": "Chrome Monitor",
+    "line": "Watches Chrome profiles, extensions and memory.",
+    "category": "Desktop",
     "lang": "Python",
     "status": "OPEN SOURCE",
-    "repo": "https://github.com/Kamran5H/FacebookCleaner"
+    "repo": "https://github.com/Kamran5H/ChromeMonitor"
   },
   {
     "id": "quidian-media-downloader",
     "name": "Quidian Media Downloader",
-    "line": "Media and playlist workflows using yt-dlp, optional aria2c downloads, and FFmpeg processing.",
+    "line": "Media and playlist workflows using yt-dlp, optional aria2c, and FFmpeg.",
     "category": "Desktop",
     "lang": "Python",
     "status": "OPEN SOURCE",
     "repo": "https://github.com/Kamran5H/Quidian-MediaDownloader"
   },
   {
+    "id": "videostudio",
+    "name": "VideoStudio",
+    "line": "Experiments with text- and image-to-video workflows and media processing.",
+    "category": "AI",
+    "lang": "Python",
+    "status": "OPEN SOURCE",
+    "repo": "https://github.com/Kamran5H/VideoStudio"
+  },
+  {
     "id": "humanizer-pro",
     "name": "Humanizer Pro",
-    "line": "A text-editing experiment with document processing and configurable language-model providers.",
+    "line": "Text-editing experiment with configurable language-model providers.",
     "category": "AI",
     "lang": "Python",
     "status": "OPEN SOURCE",
     "repo": "https://github.com/Kamran5H/Humanizer"
+  },
+  {
+    "id": "early-coding",
+    "name": "Early Coding Archive",
+    "line": "First Tkinter tools and a boiling-point ML model.",
+    "category": "Desktop",
+    "lang": "Python",
+    "status": "OPEN SOURCE",
+    "repo": "https://github.com/Kamran5H/Early-Coding-Archive"
+  },
+  {
+    "id": "facebook-cleaner",
+    "name": "Facebook Cleaner",
+    "line": "FastAPI local backend + browser extension/in-tab collector + Playwright scanner for Facebook friend/group/page triage. Automation may break Facebook's Terms of Service.",
+    "category": "Automation",
+    "lang": "Python",
+    "status": "OPEN SOURCE",
+    "repo": "https://github.com/Kamran5H/FacebookCleaner"
   }
 ]

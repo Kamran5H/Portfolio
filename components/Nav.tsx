@@ -7,7 +7,9 @@ import ThemeToggle from "./ThemeToggle";
 const LINKS = [
   ["Research", "#research"],
   ["Software", "#work"],
-  ["Background", "#background"],
+  ["Methods", "#stack"],
+  ["Collection", "#lab"],
+  ["Blog", "/blog"],
   ["Contact", "#contact"],
 ];
 
@@ -114,7 +116,7 @@ export default function Nav() {
             <a key={href} href={href} onClick={() => setOpen(false)}>
               <span className="eyebrow">0{i + 1}</span>
               {label}
-              <span aria-hidden="true">↗</span>
+              {href.startsWith("/") ? "" : <span aria-hidden="true">↗</span>}
             </a>
           ))}
           <a

@@ -5,8 +5,10 @@ import Lab from "@/components/Lab";
 import Stack from "@/components/Stack";
 import Research from "@/components/Research";
 import Credentials from "@/components/Credentials";
+import Background from "@/components/Background";
 import Contact from "@/components/Contact";
 import PortfolioExperience from "@/components/PortfolioExperience";
+import LatestPosts from "@/components/LatestPosts";
 
 export default function Home() {
   return (
@@ -18,7 +20,9 @@ export default function Home() {
         <Credentials />
         <Work />
         <Stack />
+        <Background />
         <Lab />
+        <LatestPosts />
       </main>
       <Contact />
     </PortfolioExperience>

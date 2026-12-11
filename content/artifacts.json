@@ -90,7 +90,7 @@
         "items": [
           "Read one research paper",
           "Review experiment notes",
-          "Plan tomorrow’s first task"
+          "Plan tomorrow's first task"
         ]
       },
       {
@@ -113,6 +113,82 @@
           "Today / Review experiment notes",
           "Carry forward / Compare mechanisms",
           "Tomorrow / Begin with one clear task"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-coding",
+    "kind": "code",
+    "label": "Plan, inspect, then approve",
+    "note": "A fictional agent trace; no code is executed, no files are changed, and no model is called.",
+    "stages": [
+      {
+        "label": "Plan",
+        "title": "Make the proposed work clear",
+        "detail": "A local coding-agent interface presents a task and a working plan.",
+        "items": [
+          "> task: inspect a sample module",
+          "  plan: read → propose → review",
+          "  state: awaiting a reviewed action"
+        ]
+      },
+      {
+        "label": "Stream",
+        "title": "Expose progress as it happens",
+        "detail": "Server-sent events carry streamed agent updates to the interface.",
+        "items": [
+          "event: progress",
+          "data: reviewing sample input",
+          "event: proposed_change"
+        ]
+      },
+      {
+        "label": "Approval",
+        "title": "Keep an explicit decision point",
+        "detail": "Approval gates separate a proposal from permission to perform a gated action.",
+        "items": [
+          "proposal: update sample module",
+          "decision: user review required",
+          "execution: gated by approval"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "facebook-cleaner",
+    "kind": "community",
+    "label": "A review queue for social clutter",
+    "note": "Fictional entries only. No Facebook session is accessed and no account action is taken.",
+    "stages": [
+      {
+        "label": "Inventory",
+        "title": "Make the list reviewable",
+        "detail": "The project explores bulk triage of friends, groups, and pages through an automated web interface.",
+        "items": [
+          "Sample group / Campus discussion",
+          "Sample page / Old event updates",
+          "Sample connection / Personal contact"
+        ]
+      },
+      {
+        "label": "Triage",
+        "title": "Separate decisions from browsing",
+        "detail": "A review queue can help organise account-maintenance choices.",
+        "items": [
+          "Keep / Campus discussion",
+          "Review / Old event updates",
+          "Keep / Personal contact"
+        ]
+      },
+      {
+        "label": "Workflow",
+        "title": "Inspect the project's approach",
+        "detail": "See the repository for the current implementation and browser-automation requirements.",
+        "items": [
+          "Web GUI",
+          "Browser automation",
+          "Account-maintenance workflow"
         ]
       }
     ]
@@ -272,40 +348,6 @@
     ]
   },
   {
-    "id": "source-genius-ext",
-    "kind": "sidebar",
-    "label": "Research beside the browser page",
-    "note": "Illustrative MV3 side panel; it does not inspect your tabs or collect page content.",
-    "stages": [
-      {
-        "label": "Context",
-        "title": "Keep the page in view",
-        "detail": "The Chrome extension provides a side-panel interface for the Source Genius workflow.",
-        "items": [
-          "Current page / Sample product",
-          "Side panel / Source Genius",
-          "Context / Product information"
-        ]
-      },
-      {
-        "label": "Review",
-        "title": "Compare candidate leads",
-        "detail": "Candidate brand sources can be reviewed without losing the original page context.",
-        "items": ["Product clue", "Candidate website", "Manual verification"]
-      },
-      {
-        "label": "Continue",
-        "title": "A compact browser companion",
-        "detail": "The extension is the front-end; see the repository for its current setup and integration requirements.",
-        "items": [
-          "Manifest V3",
-          "Side-panel interface",
-          "Source Genius integration"
-        ]
-      }
-    ]
-  },
-  {
     "id": "auto-clear",
     "kind": "checklist",
     "label": "A deliberate browser cleanup",
@@ -346,120 +388,6 @@
     ]
   },
   {
-    "id": "tiktok-hunter",
-    "kind": "compare",
-    "label": "Compare product candidates",
-    "note": "Fictional listings demonstrating a matching workflow; no marketplace is queried.",
-    "stages": [
-      {
-        "label": "Input",
-        "title": "Begin with one product",
-        "detail": "Product information from Amazon is used to seek possible TikTok Shop matches.",
-        "items": [
-          "Reference / Sample travel mug",
-          "Clues / Brand, size, and colour",
-          "Target / Candidate shop listing"
-        ]
-      },
-      {
-        "label": "Compare",
-        "title": "Compare the important details",
-        "detail": "Candidate matches still need a check of identity, variant, and listing context.",
-        "items": [
-          "Identity / Compare brand names",
-          "Variant / Compare size and colour",
-          "Listing / Review product context"
-        ]
-      },
-      {
-        "label": "Review",
-        "title": "Keep uncertainty visible",
-        "detail": "Automated matching supports a review queue; it does not establish authenticity on its own.",
-        "items": [
-          "Candidate A / Needs review",
-          "Candidate B / Different variant",
-          "Decision / Verify manually"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "brand-scrapers",
-    "kind": "table",
-    "label": "A traceable product-data pipeline",
-    "note": "Synthetic product identifiers and rows; no scraping is performed here.",
-    "stages": [
-      {
-        "label": "Collect",
-        "title": "Gather product identifiers",
-        "detail": "The toolkit combines ASIN scraping and related lookup utilities.",
-        "items": [
-          "SAMPLE-001 / Notebook",
-          "SAMPLE-002 / Travel mug",
-          "SAMPLE-001 / Duplicate input"
-        ]
-      },
-      {
-        "label": "Clean",
-        "title": "Prepare a consistent table",
-        "detail": "Cleaner utilities help normalise collected product records.",
-        "items": [
-          "SAMPLE-001 / Notebook",
-          "SAMPLE-002 / Travel mug",
-          "Duplicate rows / Flag for review"
-        ]
-      },
-      {
-        "label": "Look up",
-        "title": "Connect the lookup stage",
-        "detail": "Keepa integrations depend on their service configuration and access requirements.",
-        "items": [
-          "Identifier / Lookup input",
-          "Provider / Keepa configuration",
-          "Output / Reviewable product records"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "chrome-monitor",
-    "kind": "chart",
-    "label": "See the browser’s working footprint",
-    "note": "Illustrative bars and sample profiles, not live device measurements.",
-    "stages": [
-      {
-        "label": "Profiles",
-        "title": "Know which context is active",
-        "detail": "The desktop tool monitors Chrome profiles and related browser activity.",
-        "items": [
-          "Research / Sample profile",
-          "Development / Sample profile",
-          "Personal / Sample profile"
-        ]
-      },
-      {
-        "label": "Extensions",
-        "title": "Review the browser’s additions",
-        "detail": "Extension visibility gives context to a browser’s working footprint.",
-        "items": [
-          "Reference helper / Sample extension",
-          "Developer tool / Sample extension",
-          "Reading utility / Sample extension"
-        ]
-      },
-      {
-        "label": "Memory",
-        "title": "Inspect resource use",
-        "detail": "The real application monitors memory. These relative bars are decorative sample values.",
-        "items": [
-          "Profile A / Sample usage",
-          "Profile B / Sample usage",
-          "Extensions / Sample usage"
-        ]
-      }
-    ]
-  },
-  {
     "id": "urdu-poetry-studio",
     "kind": "type",
     "label": "A studio for Urdu typography",
@@ -493,158 +421,6 @@
           "لفظوں میں خیال کا ایک نیا رنگ",
           "Original sample text",
           "Composition → 4K image export"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "early-coding",
-    "kind": "code",
-    "label": "An archive of first experiments",
-    "note": "Illustrative pseudocode, not a runnable model or a claimed prediction result.",
-    "stages": [
-      {
-        "label": "Interfaces",
-        "title": "Learning through useful tools",
-        "detail": "The archive includes early Python and Tkinter interface experiments.",
-        "items": [
-          "window = create_interface()",
-          "inputs = collect_values()",
-          "display_result(inputs)"
-        ]
-      },
-      {
-        "label": "Modelling",
-        "title": "A first modelling question",
-        "detail": "A boiling-point model connects introductory programming with a chemistry problem.",
-        "items": [
-          "features → training data",
-          "model → estimated boiling point",
-          "validation → inspect prediction error"
-        ]
-      },
-      {
-        "label": "Archive",
-        "title": "Make the learning visible",
-        "detail": "The repository preserves early implementations as a record of technical development.",
-        "items": [
-          "Python fundamentals",
-          "Tkinter interfaces",
-          "Introductory machine learning"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ai-coding",
-    "kind": "code",
-    "label": "Plan, inspect, then approve",
-    "note": "A fictional agent trace; no code is executed, no files are changed, and no model is called.",
-    "stages": [
-      {
-        "label": "Plan",
-        "title": "Make the proposed work clear",
-        "detail": "A local coding-agent interface presents a task and a working plan.",
-        "items": [
-          "> task: inspect a sample module",
-          "  plan: read → propose → review",
-          "  state: awaiting a reviewed action"
-        ]
-      },
-      {
-        "label": "Stream",
-        "title": "Expose progress as it happens",
-        "detail": "Server-sent events carry streamed agent updates to the interface.",
-        "items": [
-          "event: progress",
-          "data: reviewing sample input",
-          "event: proposed_change"
-        ]
-      },
-      {
-        "label": "Approval",
-        "title": "Keep an explicit decision point",
-        "detail": "Approval gates separate a proposal from permission to perform a gated action.",
-        "items": [
-          "proposal: update sample module",
-          "decision: user review required",
-          "execution: gated by approval"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "videostudio",
-    "kind": "media",
-    "label": "From prompt to moving sequence",
-    "note": "A symbolic storyboard, not generated footage. No video model is run in this preview.",
-    "stages": [
-      {
-        "label": "Direction",
-        "title": "Start with a visual intention",
-        "detail": "The experiments explore text- and image-led video workflows.",
-        "items": [
-          "Scene / Light moving across a surface",
-          "Reference / A still composition",
-          "Direction / Slow, continuous movement"
-        ]
-      },
-      {
-        "label": "Sequence",
-        "title": "Think in frames",
-        "detail": "A storyboard helps connect an input concept with the intended sequence.",
-        "items": [
-          "01 / Establish the composition",
-          "02 / Introduce motion",
-          "03 / Hold the final frame"
-        ]
-      },
-      {
-        "label": "Process",
-        "title": "Prepare the media output",
-        "detail": "Media processing is part of the workflow; runtime and model requirements are documented in the project.",
-        "items": [
-          "Review the generated sequence",
-          "Prepare the media workflow",
-          "Inspect the final output"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "aura",
-    "kind": "board",
-    "label": "A considered daily briefing",
-    "note": "Conceptual preview with fictional tasks. Private integrations and account data are not exposed.",
-    "stages": [
-      {
-        "label": "Collect",
-        "title": "Bring the day into view",
-        "detail": "The private project explores a personal assistant for tasks and mail.",
-        "items": [
-          "Task / Prepare a meeting agenda",
-          "Mail / Review a sample invitation",
-          "Follow-up / Set a next step"
-        ]
-      },
-      {
-        "label": "Prioritise",
-        "title": "Make the next action clear",
-        "detail": "An organised briefing connects information to a manageable set of actions.",
-        "items": [
-          "Now / Prepare the agenda",
-          "Next / Review the invitation",
-          "Later / Organise reference notes"
-        ]
-      },
-      {
-        "label": "Discuss",
-        "title": "Explore the approach",
-        "detail": "Available implementation details and project scope can be discussed directly.",
-        "items": [
-          "Personal workflow design",
-          "Task and mail context",
-          "Private project / Enquire for details"
         ]
       }
     ]
@@ -727,39 +503,39 @@
     ]
   },
   {
-    "id": "facebook-cleaner",
-    "kind": "community",
-    "label": "A review queue for social clutter",
-    "note": "Fictional entries only. No Facebook session is accessed and no account action is taken.",
+    "id": "chrome-monitor",
+    "kind": "chart",
+    "label": "See the browser's working footprint",
+    "note": "Illustrative bars and sample profiles, not live device measurements.",
     "stages": [
       {
-        "label": "Inventory",
-        "title": "Make the list reviewable",
-        "detail": "The project explores bulk triage of friends, groups, and pages through an automated web interface.",
+        "label": "Profiles",
+        "title": "Know which context is active",
+        "detail": "The desktop tool monitors Chrome profiles and related browser activity.",
         "items": [
-          "Sample group / Campus discussion",
-          "Sample page / Old event updates",
-          "Sample connection / Personal contact"
+          "Research / Sample profile",
+          "Development / Sample profile",
+          "Personal / Sample profile"
         ]
       },
       {
-        "label": "Triage",
-        "title": "Separate decisions from browsing",
-        "detail": "A review queue can help organise account-maintenance choices.",
+        "label": "Extensions",
+        "title": "Review the browser's additions",
+        "detail": "Extension visibility gives context to a browser's working footprint.",
         "items": [
-          "Keep / Campus discussion",
-          "Review / Old event updates",
-          "Keep / Personal contact"
+          "Reference helper / Sample extension",
+          "Developer tool / Sample extension",
+          "Reading utility / Sample extension"
         ]
       },
       {
-        "label": "Workflow",
-        "title": "Inspect the project’s approach",
-        "detail": "See the repository for the current implementation and browser-automation requirements.",
+        "label": "Memory",
+        "title": "Inspect resource use",
+        "detail": "The real application monitors memory. These relative bars are decorative sample values.",
         "items": [
-          "Web GUI",
-          "Browser automation",
-          "Account-maintenance workflow"
+          "Profile A / Sample usage",
+          "Profile B / Sample usage",
+          "Extensions / Sample usage"
         ]
       }
     ]
@@ -804,6 +580,44 @@
     ]
   },
   {
+    "id": "videostudio",
+    "kind": "media",
+    "label": "From prompt to moving sequence",
+    "note": "A symbolic storyboard, not generated footage. No video model is run in this preview.",
+    "stages": [
+      {
+        "label": "Direction",
+        "title": "Start with a visual intention",
+        "detail": "The experiments explore text- and image-led video workflows.",
+        "items": [
+          "Scene / Light moving across a surface",
+          "Reference / A still composition",
+          "Direction / Slow, continuous movement"
+        ]
+      },
+      {
+        "label": "Sequence",
+        "title": "Think in frames",
+        "detail": "A storyboard helps connect an input concept with the intended sequence.",
+        "items": [
+          "01 / Establish the composition",
+          "02 / Introduce motion",
+          "03 / Hold the final frame"
+        ]
+      },
+      {
+        "label": "Process",
+        "title": "Prepare the media output",
+        "detail": "Media processing is part of the workflow; runtime and model requirements are documented in the project.",
+        "items": [
+          "Review the generated sequence",
+          "Prepare the media workflow",
+          "Inspect the final output"
+        ]
+      }
+    ]
+  },
+  {
     "id": "humanizer-pro",
     "kind": "document",
     "label": "A workspace for considered revision",
@@ -837,6 +651,44 @@
           "Document / DOCX handling",
           "Provider / Configurable services",
           "Final step / Review every change"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "early-coding",
+    "kind": "code",
+    "label": "An archive of first experiments",
+    "note": "Illustrative pseudocode, not a runnable model or a claimed prediction result.",
+    "stages": [
+      {
+        "label": "Interfaces",
+        "title": "Learning through useful tools",
+        "detail": "The archive includes early Python and Tkinter interface experiments.",
+        "items": [
+          "window = create_interface()",
+          "inputs = collect_values()",
+          "display_result(inputs)"
+        ]
+      },
+      {
+        "label": "Modelling",
+        "title": "A first modelling question",
+        "detail": "A boiling-point model connects introductory programming with a chemistry problem.",
+        "items": [
+          "features → training data",
+          "model → estimated boiling point",
+          "validation → inspect prediction error"
+        ]
+      },
+      {
+        "label": "Archive",
+        "title": "Make the learning visible",
+        "detail": "The repository preserves early implementations as a record of technical development.",
+        "items": [
+          "Python fundamentals",
+          "Tkinter interfaces",
+          "Introductory machine learning"
         ]
       }
     ]

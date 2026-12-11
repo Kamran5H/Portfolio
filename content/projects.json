@@ -41,18 +41,38 @@
     "id": "subah-taskbook",
     "name": "Subah TaskBook",
     "discipline": "Desktop application",
-    "hook": "An offline daily planner that carries unfinished tasks forward, pairs focused work with reflection, and keeps personal records on the user’s device.",
+    "hook": "An offline daily planner that carries unfinished tasks forward, pairs focused work with reflection, and keeps personal records on the user's device.",
     "status": "OPEN SOURCE",
     "stack": ["Electron", "JavaScript", "Local storage", "Desktop"],
     "repo": "https://github.com/Kamran5H/Subah-TaskBook",
     "deepDive": {
       "problem": "A growing list of overdue tasks can turn a daily planner into another source of friction. Personal planning should remain usable without an account or a dependable internet connection.",
-      "architecture": "Electron provides the desktop shell, with a preload bridge between the main process and the JavaScript interface. A local state workflow handles tasks, daily rollover, and journal entries. Keeping data on the device removes the need for a hosted account, but makes device backup the user’s responsibility.",
+      "architecture": "Electron provides the desktop shell, with a preload bridge between the main process and the JavaScript interface. A local state workflow handles tasks, daily rollover, and journal entries. Keeping data on the device removes the need for a hosted account, but makes device backup the user's responsibility.",
       "impact": "Combines a daily focus queue, task rollover, a reflective journal, and completion rewards in an offline desktop application. The repository documents installation and the application structure.",
       "highlights": [
         "Unfinished tasks carry into the next day",
         "Focus queue and reflective journal in one application",
         "Local persistence without a required cloud account"
+      ]
+    }
+  },
+  {
+    "id": "ai-coding",
+    "name": "AI-Coding",
+    "discipline": "AI & Developer Tools",
+    "hook": "A local browser UI that runs vendor CLIs (Claude Code, Codex, Gemini) and OpenRouter models, with human approval before every shell command.",
+    "status": "OPEN SOURCE",
+    "stack": ["JavaScript", "Node.js", "Express", "Server-Sent Events"],
+    "repo": "https://github.com/Kamran5H/AI-Coding",
+    "deepDive": {
+      "problem": "Most AI coding agents require cloud APIs and opaque tool loops. Researchers need transparent, locally-run assistants that respect approval gates for code execution.",
+      "architecture": "A Node.js/Express server streams agent responses via Server-Sent Events. The agent reads and edits project files through a tool loop. Its web interface shows progress and asks a human to approve shell commands before execution. It drives the official Claude Code, Codex, and Gemini CLIs (signed in with the user's own plans) plus OpenRouter via OPENROUTER_API_KEY.",
+      "impact": "Provides a local browser UI for running vendor CLIs and OpenRouter models, with approval-gated shell execution and file read/write capabilities. External API keys are required for the vendor CLIs and OpenRouter.",
+      "highlights": [
+        "Browser-based UI with streamed responses",
+        "Human approval required for every shell command",
+        "Runs official Claude Code, Codex, Gemini CLIs and OpenRouter",
+        "File read/write/edit tool loop"
       ]
     }
   }

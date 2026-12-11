@@ -6,7 +6,7 @@
     "urdu": "محمد کامران اشرف"
   },
   "tagline": "MPhil Chemistry Researcher · Scientific Software Developer",
-  "intro": "Physical and computational chemistry, electrocatalysis, and practical software for research.",
+  "intro": "I build computational tools for electrocatalysis research and practical software for researchers. Currently exploring Ce-doped NiCo-MOFs for water splitting at QAU under Prof. Dr. Safeer Ahmed.",
   "location": "Islamabad, Pakistan",
   "siteUrl": "https://kamranashraf.is-a.dev",
   "email": "chkamran32b@gmail.com",
@@ -36,10 +36,10 @@
     }
   ],
   "focus": [
-    "Electrocatalysis",
-    "DFT modelling",
-    "Energy materials",
-    "Scientific software"
+    "Electrocatalysis (OER/HER)",
+    "DFT modelling (Quantum ESPRESSO)",
+    "Energy materials (MOFs, oxides)",
+    "Scientific software (Python, TypeScript)"
   ],
   "path": [
     {
@@ -80,9 +80,9 @@
       "tools": [
         "Quantum ESPRESSO",
         "DFT modelling",
-        "Electrochemistry",
+        "Electrochemistry (CV, DPV, EIS)",
         "UV–Vis / IR spectroscopy",
-        "Origin"
+        "Origin / Python plotting"
       ]
     },
     {
@@ -90,10 +90,10 @@
       "note": "Data & research workflows",
       "tools": [
         "Python",
-        "NumPy / SciPy",
+        "NumPy / SciPy / pandas",
         "SQLite",
-        "Literature APIs",
-        "Citation exports"
+        "Literature APIs (OpenAlex, CrossRef, PubMed)",
+        "Citation exports (BibTeX, RIS, APA, CSV)"
       ]
     },
     {
@@ -104,7 +104,7 @@
         "React / Next.js",
         "Electron",
         "FastAPI",
-        "HTML / CSS"
+        "HTML / CSS / Tailwind"
       ]
     },
     {
@@ -112,7 +112,7 @@
       "note": "Delivery & integration",
       "tools": [
         "Git / GitHub Actions",
-        "Azure",
+        "Azure Static Web Apps",
         "PostgreSQL / Neon",
         "Playwright",
         "Chrome Manifest V3"
