@@ -33,17 +33,18 @@ D = "\u2013"  # en dash for ranges
 # ---- Content -------------------------------------------------------------
 # ("entry", title, organisation, date, [bullets]) | ("bullets", [str]) | ("kv", label, text)
 PROFILE = (
-    "MPhil Chemistry student at Quaid-i-Azam University, Islamabad, investigating Ce-doped NiCo-MOFs "
-    "for water splitting by density functional theory (Quantum ESPRESSO) under Prof. Dr. Safeer Ahmed. "
+    "MPhil Chemistry student at Quaid-i-Azam University, Islamabad, working under Prof. Dr. Safeer Ahmed "
+    "on the electrocatalytic activity of NiCo-MOF with a cerium redox couple for Zn-air batteries, "
+    "using density functional theory (Quantum ESPRESSO). "
     "BS Chemistry, School of Chemistry, University of the Punjab (CGPA 2.97), with undergraduate "
     "research in nanomaterial synthesis for dye degradation and electrochemical sensing. "
     "Experience teaching chemistry at secondary level and writing scientific research software in Python."
 )
-INTERESTS = "Electrocatalysis and water splitting; density functional theory (DFT) modelling; energy materials (MOFs, oxides); scientific software for research."
+INTERESTS = "Electrocatalysis for Zn-air batteries; density functional theory (DFT) modelling; energy materials (MOFs, oxides); scientific software for research."
 SECTIONS = [
     ("Education", [
         ("entry", "MPhil Chemistry", "Quaid-i-Azam University, Islamabad", f"2025 {D} Present", [
-            "Research: Ce-doped NiCo-MOFs for water splitting, with DFT (Quantum ESPRESSO). Supervisor: Prof. Dr. Safeer Ahmed."]),
+            "Thesis: Tuning the Electrocatalytic Activity of NiCo-MOF through Cerium Redox Couple for Zn Air Battery: A DFT Study. Supervisor: Prof. Dr. Safeer Ahmed."]),
         ("entry", "BS Chemistry (4 years)", "School of Chemistry, University of the Punjab, Lahore", f"Session 2020 {D} 2024", [
             "CGPA 2.97; marks 4855 / 7400 (65.50%). Degree issued 23 Apr 2025; attested by HEC.",
             "Research/Thesis (Chem 400): grade A in both final semesters.",
@@ -59,7 +60,7 @@ SECTIONS = [
     ]),
     ("Research Experience", [
         ("entry", "MPhil Research", "Quaid-i-Azam University, Islamabad. Supervisor: Prof. Dr. Safeer Ahmed", f"2025 {D} Present", [
-            "Investigating Ce-doped NiCo-MOFs for water splitting using DFT in Quantum ESPRESSO."]),
+            "DFT study of Ce-doped NiCo-MOF as an electrocatalyst for Zn-air batteries, using Quantum ESPRESSO."]),
         ("entry", "BS Research Projects", "School of Chemistry, University of the Punjab, Lahore", f"2023 {D} 2024", [
             "Green synthesis of CaO nanoparticles for dye degradation (supervisor: Dr. Imran Din).",
             "CaO nanoparticles for electrochemical urea sensing (supervisor: Prof. Dr. Adeel Afzal).",
