@@ -104,7 +104,8 @@ export default function Hero() {
               alt="Portrait of Muhammad Kamran Ashraf"
               width={2000}
               height={1908}
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 760px) 90vw, 40vw"
               className="portrait-image"
             />
