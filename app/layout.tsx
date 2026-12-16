@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     siteName: `${SITE.name.first} ${SITE.name.middle} ${SITE.name.last} Portfolio`,
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=20261216",
         width: 1200,
         height: 630,
         alt: `${SITE.name.first} ${SITE.name.middle} ${SITE.name.last} — ${SITE.tagline}`,
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=20261216"],
   },
   icons: { icon: "/favicon.ico" },
 };

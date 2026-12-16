@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const readingTime = calculateReadingTime(post.content);
   const postUrl = `${SITE.siteUrl}/blog/${slug}`;
-  const ogImage = `${SITE.siteUrl}/og-image.png`;
+  const ogImage = `${SITE.siteUrl}/og-image.png?v=20261216`;
 
   return {
     title: `${post.title} | Muhammad Kamran Ashraf`,
